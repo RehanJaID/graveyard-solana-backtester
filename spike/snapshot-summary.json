@@ -1,0 +1,49 @@
+{
+ "builtAt": "2026-12-07T11:02:05.532Z",
+ "summary": [
+  {
+   "date": "2026-10-10",
+   "pools": 272,
+   "noCandles": 0,
+   "segs": {
+    "other": 18,
+    "launchpad": 244,
+    "major": 10
+   },
+   "bytes": 744192
+  },
+  {
+   "date": "2026-10-24",
+   "pools": 264,
+   "noCandles": 0,
+   "segs": {
+    "major": 23,
+    "launchpad": 222,
+    "other": 19
+   },
+   "bytes": 623488
+  },
+  {
+   "date": "2026-11-07",
+   "pools": 375,
+   "noCandles": 0,
+   "segs": {
+    "major": 20,
+    "launchpad": 332,
+    "other": 23
+   },
+   "bytes": 683812
+  },
+  {
+   "date": "2026-11-21",
+   "pools": 961,
+   "noCandles": 0,
+   "segs": {
+    "major": 24,
+    "launchpad": 910,
+    "other": 27
+   },
+   "bytes": 1129590
+  }
+ ]
+}

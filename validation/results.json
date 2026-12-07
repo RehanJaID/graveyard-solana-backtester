@@ -1,0 +1,1061 @@
+{
+ "snapshotsFetchedAt": "2026-12-07T10:45:58.969Z",
+ "rule14": {
+  "entry": {
+   "entryDay": 1,
+   "minEntryVolumeUsd": 0,
+   "requireMintRevoked": false
+  },
+  "exit": {
+   "holdDays": 14,
+   "exitWindowBeforeDays": 3,
+   "exitWindowAfterDays": 1,
+   "stopLossPct": null,
+   "volumeFloorUsd": null
+  },
+  "positionUsd": 100,
+  "costs": {
+   "feePctPerSide": 0.3,
+   "depthMultiple": 5,
+   "maxImpactPct": 50
+  }
+ },
+ "rule30": {
+  "entry": {
+   "entryDay": 1,
+   "minEntryVolumeUsd": 0,
+   "requireMintRevoked": false
+  },
+  "exit": {
+   "holdDays": 30,
+   "exitWindowBeforeDays": 3,
+   "exitWindowAfterDays": 1,
+   "stopLossPct": null,
+   "volumeFloorUsd": null
+  },
+  "positionUsd": 100,
+  "costs": {
+   "feePctPerSide": 0.3,
+   "depthMultiple": 5,
+   "maxImpactPct": 50
+  }
+ },
+ "perCohort14": {
+  "2026-10-10": {
+   "cohortSize": 272,
+   "entered": 272,
+   "filteredOut": 0,
+   "notEntered": 0,
+   "exitReasons": {
+    "scheduled": 99,
+    "no-exit-candle": 102,
+    "impact-too-high": 71
+   },
+   "honestLastClose": {
+    "n": 272,
+    "meanPct": -35.558221,
+    "medianPct": -46.148834,
+    "winRate": 0.069853,
+    "unexitableShare": 0.636029
+   },
+   "honestTotalLoss": {
+    "n": 272,
+    "meanPct": -74.331699,
+    "medianPct": -100,
+    "winRate": 0.040441,
+    "unexitableShare": 0.636029
+   },
+   "biasedSurvivorsOnly": {
+    "n": 62,
+    "meanPct": -22.201919,
+    "medianPct": -46.810073,
+    "winRate": 0.096774,
+    "unexitableShare": 0.33871
+   },
+   "maxDrawdownPct": 31.680947,
+   "biasDelta": {
+    "biasedMinusHonestTotalLoss": {
+     "meanPct": 52.12978,
+     "medianPct": 53.189927,
+     "winRate": 0.056333
+    },
+    "biasedMinusHonestLastClose": {
+     "meanPct": 13.356302,
+     "medianPct": -0.661239,
+     "winRate": 0.026921
+    }
+   }
+  },
+  "2026-10-24": {
+   "cohortSize": 264,
+   "entered": 262,
+   "filteredOut": 0,
+   "notEntered": 2,
+   "exitReasons": {
+    "no-exit-candle": 90,
+    "impact-too-high": 66,
+    "scheduled": 106,
+    "no-entry-candle": 2
+   },
+   "honestLastClose": {
+    "n": 262,
+    "meanPct": 2.992213,
+    "medianPct": -44.38179,
+    "winRate": 0.118321,
+    "unexitableShare": 0.59542
+   },
+   "honestTotalLoss": {
+    "n": 262,
+    "meanPct": -74.754964,
+    "medianPct": -100,
+    "winRate": 0.072519,
+    "unexitableShare": 0.59542
+   },
+   "biasedSurvivorsOnly": {
+    "n": 55,
+    "meanPct": -14.117857,
+    "medianPct": -43.240431,
+    "winRate": 0.2,
+    "unexitableShare": 0.236364
+   },
+   "maxDrawdownPct": 30.526957,
+   "biasDelta": {
+    "biasedMinusHonestTotalLoss": {
+     "meanPct": 60.637107,
+     "medianPct": 56.759569,
+     "winRate": 0.127481
+    },
+    "biasedMinusHonestLastClose": {
+     "meanPct": -17.11007,
+     "medianPct": 1.141359,
+     "winRate": 0.081679
+    }
+   }
+  },
+  "2026-11-07": {
+   "cohortSize": 375,
+   "entered": 375,
+   "filteredOut": 0,
+   "notEntered": 0,
+   "exitReasons": {
+    "scheduled": 133,
+    "no-exit-candle": 142,
+    "impact-too-high": 100
+   },
+   "honestLastClose": {
+    "n": 375,
+    "meanPct": -34.731844,
+    "medianPct": -36.162205,
+    "winRate": 0.064,
+    "unexitableShare": 0.645333
+   },
+   "honestTotalLoss": {
+    "n": 375,
+    "meanPct": -83.512026,
+    "medianPct": -100,
+    "winRate": 0.021333,
+    "unexitableShare": 0.645333
+   },
+   "biasedSurvivorsOnly": {
+    "n": 75,
+    "meanPct": -27.444593,
+    "medianPct": -30.187872,
+    "winRate": 0.093333,
+    "unexitableShare": 0.466667
+   },
+   "maxDrawdownPct": 11.354707,
+   "biasDelta": {
+    "biasedMinusHonestTotalLoss": {
+     "meanPct": 56.067433,
+     "medianPct": 69.812128,
+     "winRate": 0.072
+    },
+    "biasedMinusHonestLastClose": {
+     "meanPct": 7.287251,
+     "medianPct": 5.974333,
+     "winRate": 0.029333
+    }
+   }
+  },
+  "2026-11-21": {
+   "cohortSize": 961,
+   "entered": 838,
+   "filteredOut": 0,
+   "notEntered": 123,
+   "exitReasons": {
+    "scheduled": 182,
+    "no-exit-candle": 454,
+    "impact-too-high": 202,
+    "no-entry-candle": 123
+   },
+   "honestLastClose": {
+    "n": 838,
+    "meanPct": -24.789076,
+    "medianPct": -19.340023,
+    "winRate": 0.093079,
+    "unexitableShare": 0.782816
+   },
+   "honestTotalLoss": {
+    "n": 838,
+    "meanPct": -88.674535,
+    "medianPct": -100,
+    "winRate": 0.01074,
+    "unexitableShare": 0.782816
+   },
+   "biasedSurvivorsOnly": {
+    "n": 141,
+    "meanPct": -35.736925,
+    "medianPct": -28.273835,
+    "winRate": 0.06383,
+    "unexitableShare": 0.446809
+   },
+   "maxDrawdownPct": 10.085722,
+   "biasDelta": {
+    "biasedMinusHonestTotalLoss": {
+     "meanPct": 52.93761,
+     "medianPct": 71.726165,
+     "winRate": 0.05309
+    },
+    "biasedMinusHonestLastClose": {
+     "meanPct": -10.947849,
+     "medianPct": -8.933812,
+     "winRate": -0.029249
+    }
+   }
+  }
+ },
+ "trainPooled14": {
+  "cohortSize": 911,
+  "entered": 909,
+  "filteredOut": 0,
+  "notEntered": 2,
+  "exitReasons": {
+   "scheduled": 338,
+   "no-exit-candle": 334,
+   "impact-too-high": 237,
+   "no-entry-candle": 2
+  },
+  "honestLastClose": {
+   "n": 909,
+   "meanPct": -24.10596,
+   "medianPct": -42.337486,
+   "winRate": 0.081408,
+   "unexitableShare": 0.628163
+  },
+  "honestTotalLoss": {
+   "n": 909,
+   "meanPct": -78.24096,
+   "medianPct": -100,
+   "winRate": 0.041804,
+   "unexitableShare": 0.628163
+  },
+  "biasedSurvivorsOnly": {
+   "n": 192,
+   "meanPct": -21.934092,
+   "medianPct": -38.434414,
+   "winRate": 0.125,
+   "unexitableShare": 0.359375
+  },
+  "maxDrawdownPct": 15.254685,
+  "biasDelta": {
+   "biasedMinusHonestTotalLoss": {
+    "meanPct": 56.306868,
+    "medianPct": 61.565586,
+    "winRate": 0.083196
+   },
+   "biasedMinusHonestLastClose": {
+    "meanPct": 2.171868,
+    "medianPct": 3.903072,
+    "winRate": 0.043592
+   }
+  }
+ },
+ "heldOut14": {
+  "cohortSize": 961,
+  "entered": 838,
+  "filteredOut": 0,
+  "notEntered": 123,
+  "exitReasons": {
+   "scheduled": 182,
+   "no-exit-candle": 454,
+   "impact-too-high": 202,
+   "no-entry-candle": 123
+  },
+  "honestLastClose": {
+   "n": 838,
+   "meanPct": -24.789076,
+   "medianPct": -19.340023,
+   "winRate": 0.093079,
+   "unexitableShare": 0.782816
+  },
+  "honestTotalLoss": {
+   "n": 838,
+   "meanPct": -88.674535,
+   "medianPct": -100,
+   "winRate": 0.01074,
+   "unexitableShare": 0.782816
+  },
+  "biasedSurvivorsOnly": {
+   "n": 141,
+   "meanPct": -35.736925,
+   "medianPct": -28.273835,
+   "winRate": 0.06383,
+   "unexitableShare": 0.446809
+  },
+  "maxDrawdownPct": 10.085722,
+  "biasDelta": {
+   "biasedMinusHonestTotalLoss": {
+    "meanPct": 52.93761,
+    "medianPct": 71.726165,
+    "winRate": 0.05309
+   },
+   "biasedMinusHonestLastClose": {
+    "meanPct": -10.947849,
+    "medianPct": -8.933812,
+    "winRate": -0.029249
+   }
+  }
+ },
+ "perCohort30Train": {
+  "2026-10-10": {
+   "cohortSize": 272,
+   "entered": 272,
+   "filteredOut": 0,
+   "notEntered": 0,
+   "exitReasons": {
+    "scheduled": 77,
+    "no-exit-candle": 129,
+    "impact-too-high": 66
+   },
+   "honestLastClose": {
+    "n": 272,
+    "meanPct": -37.22733,
+    "medianPct": -48.825254,
+    "winRate": 0.0625,
+    "unexitableShare": 0.716912
+   },
+   "honestTotalLoss": {
+    "n": 272,
+    "meanPct": -85.211058,
+    "medianPct": -100,
+    "winRate": 0.025735,
+    "unexitableShare": 0.716912
+   },
+   "biasedSurvivorsOnly": {
+    "n": 62,
+    "meanPct": -26.806955,
+    "medianPct": -52.405395,
+    "winRate": 0.112903,
+    "unexitableShare": 0.435484
+   },
+   "maxDrawdownPct": 38.05545,
+   "biasDelta": {
+    "biasedMinusHonestTotalLoss": {
+     "meanPct": 58.404103,
+     "medianPct": 47.594605,
+     "winRate": 0.087168
+    },
+    "biasedMinusHonestLastClose": {
+     "meanPct": 10.420375,
+     "medianPct": -3.580141,
+     "winRate": 0.050403
+    }
+   }
+  },
+  "2026-10-24": {
+   "cohortSize": 264,
+   "entered": 262,
+   "filteredOut": 0,
+   "notEntered": 2,
+   "exitReasons": {
+    "impact-too-high": 60,
+    "no-exit-candle": 112,
+    "scheduled": 90,
+    "no-entry-candle": 2
+   },
+   "honestLastClose": {
+    "n": 262,
+    "meanPct": 2.691428,
+    "medianPct": -45.313128,
+    "winRate": 0.087786,
+    "unexitableShare": 0.656489
+   },
+   "honestTotalLoss": {
+    "n": 262,
+    "meanPct": -78.898323,
+    "medianPct": -100,
+    "winRate": 0.030534,
+    "unexitableShare": 0.656489
+   },
+   "biasedSurvivorsOnly": {
+    "n": 55,
+    "meanPct": -7.558605,
+    "medianPct": -45.696495,
+    "winRate": 0.145455,
+    "unexitableShare": 0.436364
+   },
+   "maxDrawdownPct": 51.826569,
+   "biasDelta": {
+    "biasedMinusHonestTotalLoss": {
+     "meanPct": 71.339718,
+     "medianPct": 54.303505,
+     "winRate": 0.114921
+    },
+    "biasedMinusHonestLastClose": {
+     "meanPct": -10.250033,
+     "medianPct": -0.383367,
+     "winRate": 0.057669
+    }
+   }
+  },
+  "2026-11-07": {
+   "cohortSize": 375,
+   "entered": 375,
+   "filteredOut": 0,
+   "notEntered": 0,
+   "exitReasons": {
+    "scheduled": 58,
+    "no-exit-candle": 254,
+    "impact-too-high": 63
+   },
+   "honestLastClose": {
+    "n": 375,
+    "meanPct": -35.601986,
+    "medianPct": -36.337204,
+    "winRate": 0.053333,
+    "unexitableShare": 0.845333
+   },
+   "honestTotalLoss": {
+    "n": 375,
+    "meanPct": -95.07469,
+    "medianPct": -100,
+    "winRate": 0.002667,
+    "unexitableShare": 0.845333
+   },
+   "biasedSurvivorsOnly": {
+    "n": 75,
+    "meanPct": -38.011988,
+    "medianPct": -34.017956,
+    "winRate": 0.066667,
+    "unexitableShare": 0.6
+   },
+   "maxDrawdownPct": 23.200763,
+   "biasDelta": {
+    "biasedMinusHonestTotalLoss": {
+     "meanPct": 57.062702,
+     "medianPct": 65.982044,
+     "winRate": 0.064
+    },
+    "biasedMinusHonestLastClose": {
+     "meanPct": -2.410002,
+     "medianPct": 2.319248,
+     "winRate": 0.013334
+    }
+   }
+  }
+ },
+ "nov7_30": {
+  "cohortSize": 375,
+  "entered": 375,
+  "filteredOut": 0,
+  "notEntered": 0,
+  "exitReasons": {
+   "scheduled": 58,
+   "no-exit-candle": 254,
+   "impact-too-high": 63
+  },
+  "honestLastClose": {
+   "n": 375,
+   "meanPct": -35.601986,
+   "medianPct": -36.337204,
+   "winRate": 0.053333,
+   "unexitableShare": 0.845333
+  },
+  "honestTotalLoss": {
+   "n": 375,
+   "meanPct": -95.07469,
+   "medianPct": -100,
+   "winRate": 0.002667,
+   "unexitableShare": 0.845333
+  },
+  "biasedSurvivorsOnly": {
+   "n": 75,
+   "meanPct": -38.011988,
+   "medianPct": -34.017956,
+   "winRate": 0.066667,
+   "unexitableShare": 0.6
+  },
+  "maxDrawdownPct": 23.200763,
+  "biasDelta": {
+   "biasedMinusHonestTotalLoss": {
+    "meanPct": 57.062702,
+    "medianPct": 65.982044,
+    "winRate": 0.064
+   },
+   "biasedMinusHonestLastClose": {
+    "meanPct": -2.410002,
+    "medianPct": 2.319248,
+    "winRate": 0.013334
+   }
+  }
+ },
+ "sensitivity": {
+  "heldOut": {
+   "position1000": {
+    "cohortSize": 961,
+    "entered": 838,
+    "filteredOut": 0,
+    "notEntered": 123,
+    "exitReasons": {
+     "scheduled": 100,
+     "no-exit-candle": 454,
+     "impact-too-high": 284,
+     "no-entry-candle": 123
+    },
+    "honestLastClose": {
+     "n": 838,
+     "meanPct": -36.93773,
+     "medianPct": -28.237617,
+     "winRate": 0.051313,
+     "unexitableShare": 0.880668
+    },
+    "honestTotalLoss": {
+     "n": 838,
+     "meanPct": -95.5134,
+     "medianPct": -100,
+     "winRate": 0.00358,
+     "unexitableShare": 0.880668
+    },
+    "biasedSurvivorsOnly": {
+     "n": 141,
+     "meanPct": -42.11927,
+     "medianPct": -32.666053,
+     "winRate": 0.049645,
+     "unexitableShare": 0.659574
+    },
+    "maxDrawdownPct": 11.871543,
+    "biasDelta": {
+     "biasedMinusHonestTotalLoss": {
+      "meanPct": 53.39413,
+      "medianPct": 67.333947,
+      "winRate": 0.046065
+     },
+     "biasedMinusHonestLastClose": {
+      "meanPct": -5.18154,
+      "medianPct": -4.428436,
+      "winRate": -0.001668
+     }
+    }
+   },
+   "depth2": {
+    "cohortSize": 961,
+    "entered": 838,
+    "filteredOut": 0,
+    "notEntered": 123,
+    "exitReasons": {
+     "scheduled": 144,
+     "no-exit-candle": 454,
+     "impact-too-high": 240,
+     "no-entry-candle": 123
+    },
+    "honestLastClose": {
+     "n": 838,
+     "meanPct": -28.65069,
+     "medianPct": -21.824439,
+     "winRate": 0.077566,
+     "unexitableShare": 0.828162
+    },
+    "honestTotalLoss": {
+     "n": 838,
+     "meanPct": -91.951988,
+     "medianPct": -100,
+     "winRate": 0.00358,
+     "unexitableShare": 0.828162
+    },
+    "biasedSurvivorsOnly": {
+     "n": 141,
+     "meanPct": -36.14842,
+     "medianPct": -25.163364,
+     "winRate": 0.049645,
+     "unexitableShare": 0.567376
+    },
+    "maxDrawdownPct": 10.644645,
+    "biasDelta": {
+     "biasedMinusHonestTotalLoss": {
+      "meanPct": 55.803568,
+      "medianPct": 74.836636,
+      "winRate": 0.046065
+     },
+     "biasedMinusHonestLastClose": {
+      "meanPct": -7.49773,
+      "medianPct": -3.338925,
+      "winRate": -0.027921
+     }
+    }
+   },
+   "depth10": {
+    "cohortSize": 961,
+    "entered": 838,
+    "filteredOut": 0,
+    "notEntered": 123,
+    "exitReasons": {
+     "scheduled": 212,
+     "no-exit-candle": 454,
+     "impact-too-high": 172,
+     "no-entry-candle": 123
+    },
+    "honestLastClose": {
+     "n": 838,
+     "meanPct": -22.208412,
+     "medianPct": -18.328348,
+     "winRate": 0.102625,
+     "unexitableShare": 0.747017
+    },
+    "honestTotalLoss": {
+     "n": 838,
+     "meanPct": -86.07193,
+     "medianPct": -100,
+     "winRate": 0.01432,
+     "unexitableShare": 0.747017
+    },
+    "biasedSurvivorsOnly": {
+     "n": 141,
+     "meanPct": -34.226309,
+     "medianPct": -27.830585,
+     "winRate": 0.070922,
+     "unexitableShare": 0.375887
+    },
+    "maxDrawdownPct": 9.834209,
+    "biasDelta": {
+     "biasedMinusHonestTotalLoss": {
+      "meanPct": 51.845621,
+      "medianPct": 72.169415,
+      "winRate": 0.056602
+     },
+     "biasedMinusHonestLastClose": {
+      "meanPct": -12.017897,
+      "medianPct": -9.502237,
+      "winRate": -0.031703
+     }
+    }
+   }
+  },
+  "trainPooled": {
+   "position1000": {
+    "cohortSize": 911,
+    "entered": 909,
+    "filteredOut": 0,
+    "notEntered": 2,
+    "exitReasons": {
+     "scheduled": 205,
+     "no-exit-candle": 334,
+     "impact-too-high": 370,
+     "no-entry-candle": 2
+    },
+    "honestLastClose": {
+     "n": 909,
+     "meanPct": -45.230495,
+     "medianPct": -49.366256,
+     "winRate": 0.053905,
+     "unexitableShare": 0.774477
+    },
+    "honestTotalLoss": {
+     "n": 909,
+     "meanPct": -88.901674,
+     "medianPct": -100,
+     "winRate": 0.020902,
+     "unexitableShare": 0.774477
+    },
+    "biasedSurvivorsOnly": {
+     "n": 192,
+     "meanPct": -26.788947,
+     "medianPct": -46.046768,
+     "winRate": 0.104167,
+     "unexitableShare": 0.5625
+    },
+    "maxDrawdownPct": 16.541508,
+    "biasDelta": {
+     "biasedMinusHonestTotalLoss": {
+      "meanPct": 62.112727,
+      "medianPct": 53.953232,
+      "winRate": 0.083265
+     },
+     "biasedMinusHonestLastClose": {
+      "meanPct": 18.441548,
+      "medianPct": 3.319488,
+      "winRate": 0.050262
+     }
+    }
+   },
+   "depth2": {
+    "cohortSize": 911,
+    "entered": 909,
+    "filteredOut": 0,
+    "notEntered": 2,
+    "exitReasons": {
+     "scheduled": 279,
+     "no-exit-candle": 334,
+     "impact-too-high": 296,
+     "no-entry-candle": 2
+    },
+    "honestLastClose": {
+     "n": 909,
+     "meanPct": -33.879849,
+     "medianPct": -44.491902,
+     "winRate": 0.072607,
+     "unexitableShare": 0.693069
+    },
+    "honestTotalLoss": {
+     "n": 909,
+     "meanPct": -83.376438,
+     "medianPct": -100,
+     "winRate": 0.034103,
+     "unexitableShare": 0.693069
+    },
+    "biasedSurvivorsOnly": {
+     "n": 192,
+     "meanPct": -18.60896,
+     "medianPct": -41.468406,
+     "winRate": 0.125,
+     "unexitableShare": 0.447917
+    },
+    "maxDrawdownPct": 15.657847,
+    "biasDelta": {
+     "biasedMinusHonestTotalLoss": {
+      "meanPct": 64.767478,
+      "medianPct": 58.531594,
+      "winRate": 0.090897
+     },
+     "biasedMinusHonestLastClose": {
+      "meanPct": 15.270889,
+      "medianPct": 3.023496,
+      "winRate": 0.052393
+     }
+    }
+   },
+   "depth10": {
+    "cohortSize": 911,
+    "entered": 909,
+    "filteredOut": 0,
+    "notEntered": 2,
+    "exitReasons": {
+     "scheduled": 370,
+     "no-exit-candle": 334,
+     "impact-too-high": 205,
+     "no-entry-candle": 2
+    },
+    "honestLastClose": {
+     "n": 909,
+     "meanPct": -9.443569,
+     "medianPct": -38.652961,
+     "winRate": 0.085809,
+     "unexitableShare": 0.592959
+    },
+    "honestTotalLoss": {
+     "n": 909,
+     "meanPct": -74.949796,
+     "medianPct": -100,
+     "winRate": 0.044004,
+     "unexitableShare": 0.592959
+    },
+    "biasedSurvivorsOnly": {
+     "n": 192,
+     "meanPct": -20.153759,
+     "medianPct": -32.629971,
+     "winRate": 0.125,
+     "unexitableShare": 0.307292
+    },
+    "maxDrawdownPct": 14.937601,
+    "biasDelta": {
+     "biasedMinusHonestTotalLoss": {
+      "meanPct": 54.796037,
+      "medianPct": 67.370029,
+      "winRate": 0.080996
+     },
+     "biasedMinusHonestLastClose": {
+      "meanPct": -10.71019,
+      "medianPct": 6.02299,
+      "winRate": 0.039191
+     }
+    }
+   }
+  }
+ },
+ "segments": {
+  "heldOut": {
+   "launchpad": {
+    "cohortSize": 910,
+    "entered": 787,
+    "filteredOut": 0,
+    "notEntered": 123,
+    "exitReasons": {
+     "no-exit-candle": 442,
+     "impact-too-high": 190,
+     "scheduled": 155,
+     "no-entry-candle": 123
+    },
+    "honestLastClose": {
+     "n": 787,
+     "meanPct": -24.27813,
+     "medianPct": -19.242357,
+     "winRate": 0.094028,
+     "unexitableShare": 0.80305
+    },
+    "honestTotalLoss": {
+     "n": 787,
+     "meanPct": -90.165341,
+     "medianPct": -100,
+     "winRate": 0.010165,
+     "unexitableShare": 0.80305
+    },
+    "biasedSurvivorsOnly": {
+     "n": 127,
+     "meanPct": -37.699509,
+     "medianPct": -30.916226,
+     "winRate": 0.062992,
+     "unexitableShare": 0.488189
+    },
+    "maxDrawdownPct": 10.296149,
+    "biasDelta": {
+     "biasedMinusHonestTotalLoss": {
+      "meanPct": 52.465832,
+      "medianPct": 69.083774,
+      "winRate": 0.052827
+     },
+     "biasedMinusHonestLastClose": {
+      "meanPct": -13.421379,
+      "medianPct": -11.673869,
+      "winRate": -0.031036
+     }
+    }
+   },
+   "major": {
+    "cohortSize": 24,
+    "entered": 24,
+    "filteredOut": 0,
+    "notEntered": 0,
+    "exitReasons": {
+     "scheduled": 12,
+     "impact-too-high": 6,
+     "no-exit-candle": 6
+    },
+    "honestLastClose": {
+     "n": 24,
+     "meanPct": -31.455038,
+     "medianPct": -19.63218,
+     "winRate": 0.083333,
+     "unexitableShare": 0.5
+    },
+    "honestTotalLoss": {
+     "n": 24,
+     "meanPct": -66.394169,
+     "medianPct": -99.348709,
+     "winRate": 0,
+     "unexitableShare": 0.5
+    },
+    "biasedSurvivorsOnly": {
+     "n": 8,
+     "meanPct": -19.624695,
+     "medianPct": -16.091317,
+     "winRate": 0,
+     "unexitableShare": 0.125
+    },
+    "maxDrawdownPct": 26.586241,
+    "biasDelta": {
+     "biasedMinusHonestTotalLoss": {
+      "meanPct": 46.769474,
+      "medianPct": 83.257392,
+      "winRate": 0
+     },
+     "biasedMinusHonestLastClose": {
+      "meanPct": 11.830343,
+      "medianPct": 3.540863,
+      "winRate": -0.083333
+     }
+    }
+   },
+   "other": {
+    "cohortSize": 27,
+    "entered": 27,
+    "filteredOut": 0,
+    "notEntered": 0,
+    "exitReasons": {
+     "scheduled": 15,
+     "no-exit-candle": 6,
+     "impact-too-high": 6
+    },
+    "honestLastClose": {
+     "n": 27,
+     "meanPct": -33.756916,
+     "medianPct": -24.322052,
+     "winRate": 0.074074,
+     "unexitableShare": 0.444444
+    },
+    "honestTotalLoss": {
+     "n": 27,
+     "meanPct": -65.025067,
+     "medianPct": -79.771102,
+     "winRate": 0.037037,
+     "unexitableShare": 0.444444
+    },
+    "biasedSurvivorsOnly": {
+     "n": 6,
+     "meanPct": -15.678533,
+     "medianPct": -12.491015,
+     "winRate": 0.166667,
+     "unexitableShare": 0
+    },
+    "maxDrawdownPct": 21.595702,
+    "biasDelta": {
+     "biasedMinusHonestTotalLoss": {
+      "meanPct": 49.346534,
+      "medianPct": 67.280087,
+      "winRate": 0.12963
+     },
+     "biasedMinusHonestLastClose": {
+      "meanPct": 18.078383,
+      "medianPct": 11.831037,
+      "winRate": 0.092593
+     }
+    }
+   }
+  },
+  "nov7": {
+   "launchpad": {
+    "cohortSize": 332,
+    "entered": 332,
+    "filteredOut": 0,
+    "notEntered": 0,
+    "exitReasons": {
+     "no-exit-candle": 133,
+     "impact-too-high": 88,
+     "scheduled": 111
+    },
+    "honestLastClose": {
+     "n": 332,
+     "meanPct": -32.457723,
+     "medianPct": -33.811145,
+     "winRate": 0.057229,
+     "unexitableShare": 0.665663
+    },
+    "honestTotalLoss": {
+     "n": 332,
+     "meanPct": -84.235833,
+     "medianPct": -100,
+     "winRate": 0.024096,
+     "unexitableShare": 0.665663
+    },
+    "biasedSurvivorsOnly": {
+     "n": 64,
+     "meanPct": -30.040138,
+     "medianPct": -30.324459,
+     "winRate": 0.09375,
+     "unexitableShare": 0.53125
+    },
+    "maxDrawdownPct": 10.959624,
+    "biasDelta": {
+     "biasedMinusHonestTotalLoss": {
+      "meanPct": 54.195695,
+      "medianPct": 69.675541,
+      "winRate": 0.069654
+     },
+     "biasedMinusHonestLastClose": {
+      "meanPct": 2.417585,
+      "medianPct": 3.486686,
+      "winRate": 0.036521
+     }
+    }
+   },
+   "major": {
+    "cohortSize": 20,
+    "entered": 20,
+    "filteredOut": 0,
+    "notEntered": 0,
+    "exitReasons": {
+     "scheduled": 10,
+     "impact-too-high": 6,
+     "no-exit-candle": 4
+    },
+    "honestLastClose": {
+     "n": 20,
+     "meanPct": -48.826746,
+     "medianPct": -60.538083,
+     "winRate": 0.15,
+     "unexitableShare": 0.5
+    },
+    "honestTotalLoss": {
+     "n": 20,
+     "meanPct": -78.10072,
+     "medianPct": -99.997743,
+     "winRate": 0,
+     "unexitableShare": 0.5
+    },
+    "biasedSurvivorsOnly": {
+     "n": 4,
+     "meanPct": -21.838699,
+     "medianPct": -8.495381,
+     "winRate": 0,
+     "unexitableShare": 0
+    },
+    "maxDrawdownPct": 30.132652,
+    "biasDelta": {
+     "biasedMinusHonestTotalLoss": {
+      "meanPct": 56.262021,
+      "medianPct": 91.502362,
+      "winRate": 0
+     },
+     "biasedMinusHonestLastClose": {
+      "meanPct": 26.988047,
+      "medianPct": 52.042702,
+      "winRate": -0.15
+     }
+    }
+   },
+   "other": {
+    "cohortSize": 23,
+    "entered": 23,
+    "filteredOut": 0,
+    "notEntered": 0,
+    "exitReasons": {
+     "scheduled": 12,
+     "impact-too-high": 6,
+     "no-exit-candle": 5
+    },
+    "honestLastClose": {
+     "n": 23,
+     "meanPct": -55.301838,
+     "medianPct": -58.112129,
+     "winRate": 0.086957,
+     "unexitableShare": 0.478261
+    },
+    "honestTotalLoss": {
+     "n": 23,
+     "meanPct": -77.769507,
+     "medianPct": -99.991087,
+     "winRate": 0,
+     "unexitableShare": 0.478261
+    },
+    "biasedSurvivorsOnly": {
+     "n": 7,
+     "meanPct": -6.917259,
+     "medianPct": -3.698156,
+     "winRate": 0.142857,
+     "unexitableShare": 0.142857
+    },
+    "maxDrawdownPct": 9.184447,
+    "biasDelta": {
+     "biasedMinusHonestTotalLoss": {
+      "meanPct": 70.852248,
+      "medianPct": 96.292931,
+      "winRate": 0.142857
+     },
+     "biasedMinusHonestLastClose": {
+      "meanPct": 48.384579,
+      "medianPct": 54.413973,
+      "winRate": 0.0559
+     }
+    }
+   }
+  }
+ }
+}
