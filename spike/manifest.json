@@ -1,0 +1,356 @@
+{
+ "spikeRunAt": "2026-12-07T10:24:06.909Z",
+ "stoppedOn429": false,
+ "entries": [
+  {
+   "name": "keyless-new-pools-p1",
+   "endpoint": "GET api.geckoterminal.com/api/v2/networks/solana/new_pools?page=1",
+   "fetchedAt": "2026-12-07T10:24:14.509Z",
+   "status": 200,
+   "count": 20
+  },
+  {
+   "name": "keyless-trending-p1",
+   "endpoint": "GET api.geckoterminal.com/api/v2/networks/solana/trending_pools?page=1",
+   "fetchedAt": "2026-12-07T10:24:16.060Z",
+   "status": 200,
+   "count": 20
+  },
+  {
+   "name": "megafilter-desc-p1",
+   "endpoint": "GET pro-api.coingecko.com/api/v3/onchain/pools/megafilter?networks=solana&sort=pool_created_at_desc&page=1",
+   "fetchedAt": "2026-12-07T10:24:18.137Z",
+   "status": 200,
+   "count": 20
+  },
+  {
+   "name": "megafilter-desc-p50",
+   "endpoint": "GET pro-api.coingecko.com/api/v3/onchain/pools/megafilter?networks=solana&sort=pool_created_at_desc&page=50",
+   "fetchedAt": "2026-12-07T10:24:20.614Z",
+   "status": 200,
+   "count": 20
+  },
+  {
+   "name": "megafilter-desc-p200",
+   "endpoint": "GET pro-api.coingecko.com/api/v3/onchain/pools/megafilter?networks=solana&sort=pool_created_at_desc&page=200",
+   "fetchedAt": "2026-12-07T10:24:22.860Z",
+   "status": 200,
+   "count": 20
+  },
+  {
+   "name": "megafilter-cohort-p1",
+   "endpoint": "GET pro-api.coingecko.com/api/v3/onchain/pools/megafilter?networks=solana&sort=pool_created_at_desc&page=1&pool_created_hour_min=703&pool_created_hour_max=733",
+   "fetchedAt": "2026-12-07T10:24:24.333Z",
+   "status": 200,
+   "count": 20
+  },
+  {
+   "name": "megafilter-cohort-p2",
+   "endpoint": "GET pro-api.coingecko.com/api/v3/onchain/pools/megafilter?networks=solana&sort=pool_created_at_desc&page=2&pool_created_hour_min=703&pool_created_hour_max=733",
+   "fetchedAt": "2026-12-07T10:24:25.397Z",
+   "status": 200,
+   "count": 20
+  },
+  {
+   "name": "megafilter-cohort-p3",
+   "endpoint": "GET pro-api.coingecko.com/api/v3/onchain/pools/megafilter?networks=solana&sort=pool_created_at_desc&page=3&pool_created_hour_min=703&pool_created_hour_max=733",
+   "fetchedAt": "2026-12-07T10:24:26.841Z",
+   "status": 200,
+   "count": 20
+  },
+  {
+   "name": "megafilter-cohort-p4",
+   "endpoint": "GET pro-api.coingecko.com/api/v3/onchain/pools/megafilter?networks=solana&sort=pool_created_at_desc&page=4&pool_created_hour_min=703&pool_created_hour_max=733",
+   "fetchedAt": "2026-12-07T10:24:27.927Z",
+   "status": 200,
+   "count": 20
+  },
+  {
+   "name": "megafilter-cohort-p5",
+   "endpoint": "GET pro-api.coingecko.com/api/v3/onchain/pools/megafilter?networks=solana&sort=pool_created_at_desc&page=5&pool_created_hour_min=703&pool_created_hour_max=733",
+   "fetchedAt": "2026-12-07T10:24:29.009Z",
+   "status": 200,
+   "count": 20
+  },
+  {
+   "name": "megafilter-cohort-p6",
+   "endpoint": "GET pro-api.coingecko.com/api/v3/onchain/pools/megafilter?networks=solana&sort=pool_created_at_desc&page=6&pool_created_hour_min=703&pool_created_hour_max=733",
+   "fetchedAt": "2026-12-07T10:24:30.091Z",
+   "status": 200,
+   "count": 20
+  },
+  {
+   "name": "megafilter-cohort-p7",
+   "endpoint": "GET pro-api.coingecko.com/api/v3/onchain/pools/megafilter?networks=solana&sort=pool_created_at_desc&page=7&pool_created_hour_min=703&pool_created_hour_max=733",
+   "fetchedAt": "2026-12-07T10:24:31.245Z",
+   "status": 200,
+   "count": 20
+  },
+  {
+   "name": "megafilter-cohort-p8",
+   "endpoint": "GET pro-api.coingecko.com/api/v3/onchain/pools/megafilter?networks=solana&sort=pool_created_at_desc&page=8&pool_created_hour_min=703&pool_created_hour_max=733",
+   "fetchedAt": "2026-12-07T10:24:32.364Z",
+   "status": 200,
+   "count": 20
+  },
+  {
+   "name": "megafilter-cohort-p9",
+   "endpoint": "GET pro-api.coingecko.com/api/v3/onchain/pools/megafilter?networks=solana&sort=pool_created_at_desc&page=9&pool_created_hour_min=703&pool_created_hour_max=733",
+   "fetchedAt": "2026-12-07T10:24:33.425Z",
+   "status": 200,
+   "count": 20
+  },
+  {
+   "name": "megafilter-cohort-p10",
+   "endpoint": "GET pro-api.coingecko.com/api/v3/onchain/pools/megafilter?networks=solana&sort=pool_created_at_desc&page=10&pool_created_hour_min=703&pool_created_hour_max=733",
+   "fetchedAt": "2026-12-07T10:24:34.665Z",
+   "status": 200,
+   "count": 20
+  },
+  {
+   "name": "megafilter-cohort-p11",
+   "endpoint": "GET pro-api.coingecko.com/api/v3/onchain/pools/megafilter?networks=solana&sort=pool_created_at_desc&page=11&pool_created_hour_min=703&pool_created_hour_max=733",
+   "fetchedAt": "2026-12-07T10:24:35.868Z",
+   "status": 200,
+   "count": 20
+  },
+  {
+   "name": "megafilter-cohort-p12",
+   "endpoint": "GET pro-api.coingecko.com/api/v3/onchain/pools/megafilter?networks=solana&sort=pool_created_at_desc&page=12&pool_created_hour_min=703&pool_created_hour_max=733",
+   "fetchedAt": "2026-12-07T10:24:36.939Z",
+   "status": 200,
+   "count": 20
+  },
+  {
+   "name": "megafilter-cohort-p13",
+   "endpoint": "GET pro-api.coingecko.com/api/v3/onchain/pools/megafilter?networks=solana&sort=pool_created_at_desc&page=13&pool_created_hour_min=703&pool_created_hour_max=733",
+   "fetchedAt": "2026-12-07T10:24:38.013Z",
+   "status": 200,
+   "count": 20
+  },
+  {
+   "name": "megafilter-cohort-p14",
+   "endpoint": "GET pro-api.coingecko.com/api/v3/onchain/pools/megafilter?networks=solana&sort=pool_created_at_desc&page=14&pool_created_hour_min=703&pool_created_hour_max=733",
+   "fetchedAt": "2026-12-07T10:24:39.066Z",
+   "status": 200,
+   "count": 20
+  },
+  {
+   "name": "megafilter-cohort-p15",
+   "endpoint": "GET pro-api.coingecko.com/api/v3/onchain/pools/megafilter?networks=solana&sort=pool_created_at_desc&page=15&pool_created_hour_min=703&pool_created_hour_max=733",
+   "fetchedAt": "2026-12-07T10:24:40.336Z",
+   "status": 200,
+   "count": 20
+  },
+  {
+   "name": "megafilter-cohort-p16",
+   "endpoint": "GET pro-api.coingecko.com/api/v3/onchain/pools/megafilter?networks=solana&sort=pool_created_at_desc&page=16&pool_created_hour_min=703&pool_created_hour_max=733",
+   "fetchedAt": "2026-12-07T10:24:41.529Z",
+   "status": 200,
+   "count": 20
+  },
+  {
+   "name": "megafilter-cohort-p17",
+   "endpoint": "GET pro-api.coingecko.com/api/v3/onchain/pools/megafilter?networks=solana&sort=pool_created_at_desc&page=17&pool_created_hour_min=703&pool_created_hour_max=733",
+   "fetchedAt": "2026-12-07T10:24:42.761Z",
+   "status": 200,
+   "count": 20
+  },
+  {
+   "name": "megafilter-cohort-p18",
+   "endpoint": "GET pro-api.coingecko.com/api/v3/onchain/pools/megafilter?networks=solana&sort=pool_created_at_desc&page=18&pool_created_hour_min=703&pool_created_hour_max=733",
+   "fetchedAt": "2026-12-07T10:24:43.782Z",
+   "status": 200,
+   "count": 20
+  },
+  {
+   "name": "megafilter-cohort-p19",
+   "endpoint": "GET pro-api.coingecko.com/api/v3/onchain/pools/megafilter?networks=solana&sort=pool_created_at_desc&page=19&pool_created_hour_min=703&pool_created_hour_max=733",
+   "fetchedAt": "2026-12-07T10:24:45.039Z",
+   "status": 200,
+   "count": 20
+  },
+  {
+   "name": "megafilter-cohort-p20",
+   "endpoint": "GET pro-api.coingecko.com/api/v3/onchain/pools/megafilter?networks=solana&sort=pool_created_at_desc&page=20&pool_created_hour_min=703&pool_created_hour_max=733",
+   "fetchedAt": "2026-12-07T10:24:46.182Z",
+   "status": 200,
+   "count": 20
+  },
+  {
+   "name": "megafilter-cohort-p21",
+   "endpoint": "GET pro-api.coingecko.com/api/v3/onchain/pools/megafilter?networks=solana&sort=pool_created_at_desc&page=21&pool_created_hour_min=703&pool_created_hour_max=733",
+   "fetchedAt": "2026-12-07T10:24:47.228Z",
+   "status": 200,
+   "count": 20
+  },
+  {
+   "name": "megafilter-cohort-p22",
+   "endpoint": "GET pro-api.coingecko.com/api/v3/onchain/pools/megafilter?networks=solana&sort=pool_created_at_desc&page=22&pool_created_hour_min=703&pool_created_hour_max=733",
+   "fetchedAt": "2026-12-07T10:24:48.546Z",
+   "status": 200,
+   "count": 20
+  },
+  {
+   "name": "megafilter-cohort-p23",
+   "endpoint": "GET pro-api.coingecko.com/api/v3/onchain/pools/megafilter?networks=solana&sort=pool_created_at_desc&page=23&pool_created_hour_min=703&pool_created_hour_max=733",
+   "fetchedAt": "2026-12-07T10:24:49.890Z",
+   "status": 200,
+   "count": 20
+  },
+  {
+   "name": "megafilter-cohort-p24",
+   "endpoint": "GET pro-api.coingecko.com/api/v3/onchain/pools/megafilter?networks=solana&sort=pool_created_at_desc&page=24&pool_created_hour_min=703&pool_created_hour_max=733",
+   "fetchedAt": "2026-12-07T10:24:50.879Z",
+   "status": 200,
+   "count": 10
+  },
+  {
+   "name": "ohlcv-day-9unrCYPGsAbYELWujoMAGndyXvATw8KA4UevnVnZocwu",
+   "endpoint": "GET pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/9unrCYPGsAbYELWujoMAGndyXvATw8KA4UevnVnZocwu/ohlcv/day?limit=1000&include_empty_intervals=false",
+   "fetchedAt": "2026-12-07T10:24:52.087Z",
+   "status": 200,
+   "count": 5
+  },
+  {
+   "name": "ohlcv-hour-9unrCYPGsAbYELWujoMAGndyXvATw8KA4UevnVnZocwu",
+   "endpoint": "GET pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/9unrCYPGsAbYELWujoMAGndyXvATw8KA4UevnVnZocwu/ohlcv/hour?limit=1000",
+   "fetchedAt": "2026-12-07T10:24:53.158Z",
+   "status": 200,
+   "count": 10
+  },
+  {
+   "name": "trades-9unrCYPGsAbYELWujoMAGndyXvATw8KA4UevnVnZocwu",
+   "endpoint": "GET pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/9unrCYPGsAbYELWujoMAGndyXvATw8KA4UevnVnZocwu/trades",
+   "fetchedAt": "2026-12-07T10:24:54.319Z",
+   "status": 200,
+   "count": 0
+  },
+  {
+   "name": "ohlcv-day-9e4NaRkrcddfSyw7gteCkvi8Fnu3xo1YL7mM1CsrWgq8",
+   "endpoint": "GET pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/9e4NaRkrcddfSyw7gteCkvi8Fnu3xo1YL7mM1CsrWgq8/ohlcv/day?limit=1000&include_empty_intervals=false",
+   "fetchedAt": "2026-12-07T10:24:55.536Z",
+   "status": 200,
+   "count": 24
+  },
+  {
+   "name": "ohlcv-hour-9e4NaRkrcddfSyw7gteCkvi8Fnu3xo1YL7mM1CsrWgq8",
+   "endpoint": "GET pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/9e4NaRkrcddfSyw7gteCkvi8Fnu3xo1YL7mM1CsrWgq8/ohlcv/hour?limit=1000",
+   "fetchedAt": "2026-12-07T10:24:56.871Z",
+   "status": 200,
+   "count": 154
+  },
+  {
+   "name": "trades-9e4NaRkrcddfSyw7gteCkvi8Fnu3xo1YL7mM1CsrWgq8",
+   "endpoint": "GET pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/9e4NaRkrcddfSyw7gteCkvi8Fnu3xo1YL7mM1CsrWgq8/trades",
+   "fetchedAt": "2026-12-07T10:24:57.851Z",
+   "status": 200,
+   "count": 0
+  },
+  {
+   "name": "ohlcv-day-AXMWjoQzPyLuuGUQESTnqgvMzxV3ZTEZj49B2Vy1zz8H",
+   "endpoint": "GET pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/AXMWjoQzPyLuuGUQESTnqgvMzxV3ZTEZj49B2Vy1zz8H/ohlcv/day?limit=1000&include_empty_intervals=false",
+   "fetchedAt": "2026-12-07T10:24:58.858Z",
+   "status": 200,
+   "count": 4
+  },
+  {
+   "name": "ohlcv-hour-AXMWjoQzPyLuuGUQESTnqgvMzxV3ZTEZj49B2Vy1zz8H",
+   "endpoint": "GET pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/AXMWjoQzPyLuuGUQESTnqgvMzxV3ZTEZj49B2Vy1zz8H/ohlcv/hour?limit=1000",
+   "fetchedAt": "2026-12-07T10:24:59.816Z",
+   "status": 200,
+   "count": 5
+  },
+  {
+   "name": "trades-AXMWjoQzPyLuuGUQESTnqgvMzxV3ZTEZj49B2Vy1zz8H",
+   "endpoint": "GET pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/AXMWjoQzPyLuuGUQESTnqgvMzxV3ZTEZj49B2Vy1zz8H/trades",
+   "fetchedAt": "2026-12-07T10:25:00.899Z",
+   "status": 200,
+   "count": 0
+  },
+  {
+   "name": "ohlcv-day-8UvarRAVFPe1AaF3h7BYVo7FqybhB8oBkErFNfvCcY5m",
+   "endpoint": "GET pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/8UvarRAVFPe1AaF3h7BYVo7FqybhB8oBkErFNfvCcY5m/ohlcv/day?limit=1000&include_empty_intervals=false",
+   "fetchedAt": "2026-12-07T10:25:02.124Z",
+   "status": 200,
+   "count": 31
+  },
+  {
+   "name": "trades-8UvarRAVFPe1AaF3h7BYVo7FqybhB8oBkErFNfvCcY5m",
+   "endpoint": "GET pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/8UvarRAVFPe1AaF3h7BYVo7FqybhB8oBkErFNfvCcY5m/trades",
+   "fetchedAt": "2026-12-07T10:25:03.167Z",
+   "status": 200,
+   "count": 28
+  },
+  {
+   "name": "ohlcv-day-12fdGLeqEeJUwbtH7F9XYottUB1w5jgbxfAEM1G6bZHu",
+   "endpoint": "GET pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/12fdGLeqEeJUwbtH7F9XYottUB1w5jgbxfAEM1G6bZHu/ohlcv/day?limit=1000&include_empty_intervals=false",
+   "fetchedAt": "2026-12-07T10:25:04.340Z",
+   "status": 200,
+   "count": 31
+  },
+  {
+   "name": "trades-12fdGLeqEeJUwbtH7F9XYottUB1w5jgbxfAEM1G6bZHu",
+   "endpoint": "GET pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/12fdGLeqEeJUwbtH7F9XYottUB1w5jgbxfAEM1G6bZHu/trades",
+   "fetchedAt": "2026-12-07T10:25:05.311Z",
+   "status": 200,
+   "count": 20
+  },
+  {
+   "name": "ohlcv-day-paged-8UvarRAVFPe1AaF3h7BYVo7FqybhB8oBkErFNfvCcY5m",
+   "endpoint": "GET pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/8UvarRAVFPe1AaF3h7BYVo7FqybhB8oBkErFNfvCcY5m/ohlcv/day?limit=1000&before_timestamp=1795132800",
+   "fetchedAt": "2026-12-07T10:25:06.289Z",
+   "status": 200,
+   "count": 14
+  },
+  {
+   "name": "token-info-39Wj6YGZFQbPBE8CniwmyQzY2SXWPErRdDNRqPqFboob",
+   "endpoint": "GET pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/39Wj6YGZFQbPBE8CniwmyQzY2SXWPErRdDNRqPqFboob",
+   "fetchedAt": "2026-12-07T10:25:07.462Z",
+   "status": 200,
+   "count": null
+  },
+  {
+   "name": "top-holders-39Wj6YGZFQbPBE8CniwmyQzY2SXWPErRdDNRqPqFboob",
+   "endpoint": "GET pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/39Wj6YGZFQbPBE8CniwmyQzY2SXWPErRdDNRqPqFboob/top_holders",
+   "fetchedAt": "2026-12-07T10:25:08.414Z",
+   "status": 200,
+   "count": null
+  },
+  {
+   "name": "token-info-27f2as8tuabcKQdqCMKPsGAGWpdpP7xDvJpSd5r4pump",
+   "endpoint": "GET pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/27f2as8tuabcKQdqCMKPsGAGWpdpP7xDvJpSd5r4pump",
+   "fetchedAt": "2026-12-07T10:25:09.610Z",
+   "status": 200,
+   "count": null
+  },
+  {
+   "name": "top-holders-27f2as8tuabcKQdqCMKPsGAGWpdpP7xDvJpSd5r4pump",
+   "endpoint": "GET pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/27f2as8tuabcKQdqCMKPsGAGWpdpP7xDvJpSd5r4pump/top_holders",
+   "fetchedAt": "2026-12-07T10:25:10.595Z",
+   "status": 200,
+   "count": null
+  },
+  {
+   "name": "token-info-5bkykyhk4tuYkZp2yciTfJQcE3f33426t8XPCBrSuFcQ",
+   "endpoint": "GET pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/5bkykyhk4tuYkZp2yciTfJQcE3f33426t8XPCBrSuFcQ",
+   "fetchedAt": "2026-12-07T10:25:11.852Z",
+   "status": 200,
+   "count": null
+  },
+  {
+   "name": "top-holders-5bkykyhk4tuYkZp2yciTfJQcE3f33426t8XPCBrSuFcQ",
+   "endpoint": "GET pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/5bkykyhk4tuYkZp2yciTfJQcE3f33426t8XPCBrSuFcQ/top_holders",
+   "fetchedAt": "2026-12-07T10:25:12.877Z",
+   "status": 200,
+   "count": null
+  },
+  {
+   "name": "keyless-ohlcv-day-9unrCYPGsAbYELWujoMAGndyXvATw8KA4UevnVnZocwu",
+   "endpoint": "GET api.geckoterminal.com/api/v2/networks/solana/pools/9unrCYPGsAbYELWujoMAGndyXvATw8KA4UevnVnZocwu/ohlcv/day?limit=1000",
+   "fetchedAt": "2026-12-07T10:25:15.129Z",
+   "status": 200,
+   "count": 5
+  }
+ ]
+}

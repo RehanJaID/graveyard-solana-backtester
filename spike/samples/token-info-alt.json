@@ -1,0 +1,64 @@
+{
+ "data": {
+  "id": "solana_27f2as8tuabcKQdqCMKPsGAGWpdpP7xDvJpSd5r4pump",
+  "type": "token",
+  "attributes": {
+   "address": "27f2as8tuabcKQdqCMKPsGAGWpdpP7xDvJpSd5r4pump",
+   "name": "Altorum",
+   "symbol": "ALT",
+   "decimals": 6,
+   "image_url": "https://assets.geckoterminal.com/ao618d01w6h5lwqvev6swppj3mtm",
+   "image": {
+    "thumb": "https://assets.geckoterminal.com/rbczpeyv7xxoju9j9ochywon8ayw",
+    "small": "https://assets.geckoterminal.com/5owotf1x58xb8dlhj4gxcjc3ho3n",
+    "large": "https://assets.geckoterminal.com/ao618d01w6h5lwqvev6swppj3mtm"
+   },
+   "banner_image_url": null,
+   "coingecko_coin_id": null,
+   "websites": [],
+   "discord_url": null,
+   "farcaster_url": null,
+   "zora_url": null,
+   "telegram_handle": null,
+   "twitter_handle": null,
+   "description": null,
+   "gt_score": 40.77922077922078,
+   "gt_score_details": {
+    "pool": 42.857,
+    "transaction": 0.0,
+    "creation": 0.0,
+    "info": 20.0,
+    "holders": 57.5
+   },
+   "gt_verified": false,
+   "categories": [
+    "Pump Fun"
+   ],
+   "gt_category_ids": [
+    "pump-fun"
+   ],
+   "holders": {
+    "count": 64,
+    "distribution_percentage": {
+     "top_10": "79.0914",
+     "11_20": "9.8596",
+     "21_40": "6.5344",
+     "rest": "4.5146"
+    },
+    "last_updated": "2026-12-07T04:52:28Z"
+   },
+   "mint_authority": "no",
+   "freeze_authority": "no",
+   "is_honeypot": "unknown",
+   "is_nsfw": false,
+   "developer_address": "HG8T5EWaSCZ3DUZr4qHx8QStkygj6nLLrQoiTdEQ4hdQ",
+   "developer_holding_percentage": "0.0",
+   "launchpad_details": {
+    "graduation_percentage": 100.0,
+    "completed": true,
+    "completed_at": "2026-12-03T00:37:19.000Z",
+    "migrated_destination_pool_address": "8oebB834sUrBBVwbdYJ5kxU7JFhu8gjhktW4nb4TCihu"
+   }
+  }
+ }
+}

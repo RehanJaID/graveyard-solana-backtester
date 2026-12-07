@@ -1,0 +1,26 @@
+{
+ "description": "GRAVEYARD \u2014 survivorship-free Solana DEX backtester (CoinGecko Long Tail hackathon, Trading track)",
+ "devDependencies": {
+  "@types/node": "^22.0.0",
+  "tsx": "^4.0.0",
+  "typescript": "^5.6.0"
+ },
+ "engines": {
+  "node": ">=20"
+ },
+ "name": "graveyard",
+ "private": true,
+ "scripts": {
+  "build": "tsc -p tsconfig.json",
+  "cohort": "node spike/cohort-v0.mjs",
+  "dev": "tsx src/index.ts",
+  "spike": "node spike/fetch-spike.mjs",
+  "start": "node dist/index.js",
+  "test": "tsx --test test/*.test.ts",
+  "cohorts": "node spike/build-cohorts.mjs",
+  "snapshots": "node spike/build-snapshots.mjs",
+  "validate": "tsx src/validate.ts"
+ },
+ "type": "module",
+ "version": "0.1.0"
+}
