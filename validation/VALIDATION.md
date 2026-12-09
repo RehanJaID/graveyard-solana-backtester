@@ -69,6 +69,19 @@ Spike baseline: flat 1% round-trip cost, last-close exits, no impact model
   123/961, train pooled
   2/911. Exit-reason breakdowns
   (scheduled / no-exit-candle / impact-too-high) are in validation/results.json.
-- `include_empty_intervals=true` probe on a dead pool returned zero-volume rows
-  alongside traded candles; the engine treats zero-volume rows as non-evidence for
-  both entry and exit (unit-tested).
+- Exitability edge cases (probed live 2026-12-09 via the CoinGecko helper):
+  `include_empty_intervals=true` on pool 12uN3MihrSvaUePV9Bk4i263fUcV1m1jbpcQhEGGwjKd
+  ($AURA / SOL, 3 traded days over a 28-day span) returned 29 rows of which 26 are
+  zero-volume gap fillers, vs 3 rows without the parameter. The engine's traded()
+  filter (volume > 0 and close > 0) treats those rows as non-evidence for entry,
+  exit, and depth, so gap-filled prices can never manufacture an exit. This is not
+  hypothetical: 24 of the 1,872 snapshot pools already carry zero-volume rows
+  (35 rows total) even without the parameter. Boundary behavior is unit-tested:
+  exit candle at target+1d counts, at +2d it does not; zero-volume entry-day
+  candles are skipped; day-0-only pools count as not-entered.
+- Segments are assigned at snapshot build (spike/build-snapshots.mjs segmentOf):
+  major = curated major symbol or CoinGecko-listed token with ≥10,000 holders;
+  launchpad = launchpad_details, launchpad DEX, or pump-suffixed mint; else other.
+  Segment counts: held-out 910 launchpad / 24 major / 27 other; train pooled
+  798 / 53 / 60. Launchpad pools are the least exitable segment in both splits
+  (held-out unexitable 80.3% vs major 50.0%).

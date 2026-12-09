@@ -157,6 +157,66 @@ test("same snapshot + rule is byte-identical across runs", () => {
   assert.equal(a, b);
 });
 
+test("exit candle at the +1d window edge counts; at +2d it does not", () => {
+  // Entry day 1, hold 30 -> target day 31, window [28, 32].
+  const edge = member("EDGE", [
+    { d: 0, close: 1, vol: 10_000 },
+    { d: 1, close: 1, vol: 10_000 },
+    { d: 32, close: 1.1, vol: 10_000 },
+  ]);
+  const rEdge = runBacktest([edge], rule());
+  assert.equal(rEdge.trades[0].exitable, true);
+  assert.equal(rEdge.trades[0].exitTimestamp, CREATED + 32 * DAY);
+
+  const late = member("LATE", [
+    { d: 0, close: 1, vol: 10_000 },
+    { d: 1, close: 1, vol: 10_000 },
+    { d: 33, close: 1.1, vol: 10_000 },
+  ]);
+  const rLate = runBacktest([late], rule());
+  assert.equal(rLate.trades[0].exitable, false);
+  assert.equal(rLate.trades[0].exitReason, "no-exit-candle");
+});
+
+test("zero-volume candle on entry day is skipped for the next traded candle", () => {
+  const m = member("ZENTRY", [
+    { d: 0, close: 1, vol: 5_000 },
+    { d: 1, close: 9, vol: 0 },
+    { d: 2, close: 2, vol: 5_000 },
+    { d: 32, close: 2, vol: 5_000 },
+  ]);
+  const r = runBacktest([m], rule());
+  assert.equal(r.trades[0].entered, true);
+  assert.equal(r.trades[0].entryTimestamp, CREATED + 2 * DAY);
+  assert.equal(r.trades[0].entryPriceUsd, 2);
+});
+
+test("pool with only a day-0 candle is counted not-entered, never dropped", () => {
+  const m = member("STILLBORN", [{ d: 0, close: 1, vol: 5_000 }]);
+  const r = runBacktest([m], rule());
+  assert.equal(r.cohortSize, 1);
+  assert.equal(r.entered, 0);
+  assert.equal(r.trades[0].exitReason, "no-entry-candle");
+  assert.equal(r.honestLastClose.n, 0);
+});
+
+test("volume-floor exit fires at the first thin post-entry candle", () => {
+  const days = aliveSeries.map((c) => (c.d === 7 ? { ...c, vol: 50 } : c));
+  const r = runBacktest([member("VFLOOR", days)], rule({ exit: { ...DEFAULT_RULE.exit, volumeFloorUsd: 100 } }));
+  assert.equal(r.trades[0].exitReason, "volume-floor");
+  assert.equal(r.trades[0].exitTimestamp, CREATED + 7 * DAY);
+});
+
+test("non-positive close rows are not trade evidence", () => {
+  const m = member("ZEROCLOSE", [
+    { d: 0, close: 1, vol: 5_000 },
+    { d: 1, close: 0, vol: 5_000 },
+    { d: 2, close: 1, vol: 5_000 },
+  ]);
+  const r = runBacktest([m], rule());
+  assert.equal(r.trades[0].entryTimestamp, CREATED + 2 * DAY);
+});
+
 test("every entered trade carries endpoint provenance", () => {
   const r = runBacktest([member("ALIVE", aliveSeries)], rule());
   assert.match(r.trades[0].provenance.ohlcvEndpoint, /ohlcv\/day/);
