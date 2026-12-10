@@ -18,8 +18,14 @@ npm run spike    # keyless data spike (no API key needed)
 npm run cohort   # cohort v0 survival proof from spike data
 npm run validate # held-out validation from committed snapshots (no key needed)
 npm test         # unit tests
-npm run dev      # run the app (keyless mode without a key)
+npm run dev      # run the web UI at http://localhost:3000 (snapshot mode, no key needed)
+npm run build && npm start   # same UI from the compiled build
 ```
+
+The dashboard shows the PDCA gate verdict (train vs held-out), a rule builder,
+the biased-vs-honest comparison with an equity curve, a per-trade decision log
+with endpoint provenance, a risk-memo export, and an on-demand live mode for
+today's new Solana pools.
 
 **No API key? It still runs.** Without a key the app uses the public GeckoTerminal API
 (keyless, rate-limited) plus the committed snapshot in `snapshots/`, so every figure in
@@ -59,6 +65,15 @@ unavailable, the UI says so — it never substitutes invented values.
 ## Screenshots
 
 <!-- 2–4 screenshots/GIFs land here on 2026-12-13 (biased-vs-honest view, rule builder, decision log, live mode). -->
+
+## PDCA gate verdict (2026-12-10): GO — Trading framing
+
+The held-out cohort replicates the train evidence: bias Δmean **52.9 pts**
+(held-out) vs **56.3** (train pooled, per-cohort range 52.1–60.6), and the
+unexitable share rises out-of-sample (**62.8% → 78.3%**). Sensitivity across
+depth proxy ×2–×10 and a $1,000 position keeps the held-out delta at
+51.8–55.8. Full criteria, residual gaps, and the decision record:
+`docs/PDCA-GATE-2026-12-10.md`.
 
 ## Validation (how the numbers earn trust)
 
@@ -102,7 +117,9 @@ unavailable, the UI says so — it never substitutes invented values.
 ```
 src/data/     CoinGecko Analyst + keyless GeckoTerminal clients (provenance on every value)
 src/engine/   Cohort assembly, survival stats, backtest engine
-src/ui/       Dashboard views (biased-vs-honest, rule builder, decision log, live mode)
+src/ui/       Dashboard (gate verdict, rule builder, biased-vs-honest, equity curve, decision log, live mode)
+docs/         PDCA gate decision record (2026-12-10)
+validation/   Held-out validation report + machine-readable results
 spike/        Keyless feasibility spike + SPIKE-REPORT.md (pivot-gate evidence)
 snapshots/    Committed data snapshots for the no-key demo path
 test/         Unit tests (incl. edge cases: empty cohort, stillborn pool, unexitable position)

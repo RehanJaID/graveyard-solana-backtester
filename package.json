@@ -15,7 +15,7 @@
   "cohort": "node spike/cohort-v0.mjs",
   "dev": "tsx src/index.ts",
   "spike": "node spike/fetch-spike.mjs",
-  "start": "node dist/index.js",
+  "start": "node dist/src/index.js",
   "test": "tsx --test test/*.test.ts",
   "cohorts": "node spike/build-cohorts.mjs",
   "snapshots": "node spike/build-snapshots.mjs",
