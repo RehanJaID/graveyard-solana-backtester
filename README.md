@@ -75,9 +75,18 @@ unavailable, the UI says so — it never substitutes invented values.
 
 ## Screenshots
 
-Current captures live in `screenshots/` (01 PDCA gate + rule builder, 02 biased-vs-honest,
-03 equity curve, 04 decision log, 05 wallet lens). Final submission set is refreshed on
-2026-12-13.
+| PDCA gate + rule builder | Biased vs honest |
+| --- | --- |
+| ![PDCA gate verdict and rule builder](screenshots/01-gate-dan-rule-builder.png) | ![Biased versus honest backtest comparison](screenshots/02-biased-vs-honest.png) |
+
+| Equity curve | Decision log |
+| --- | --- |
+| ![Equity curve of the honest backtest](screenshots/03-equity-curve.png) | ![Decision log with per-pool exitability reasons](screenshots/04-decision-log.png) |
+
+![Wallet lens: per-holding exitability scores](screenshots/05-wallet-lens.png)
+
+Wallet lens (05): paste a Solana wallet address to score each holding's exitability with the
+same validated engine model. Read-only public data — no signing, no transactions.
 
 ## PDCA gate verdict (2026-12-10): GO — Trading framing
 
