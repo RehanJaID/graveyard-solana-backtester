@@ -48,6 +48,7 @@ function parsePool(item: any, endpoint: string, fetchedAt: string): PoolSummary 
     dexId: String(rel.dex?.data?.id ?? ""),
     poolCreatedAt: a.pool_created_at ?? null,
     priceUsd: num(a.base_token_price_usd),
+    quotePriceUsd: num(a.quote_token_price_usd),
     reserveUsd: num(a.reserve_in_usd),
     volume24hUsd: num(a.volume_usd?.h24),
     fdvUsd: num(a.fdv_usd),

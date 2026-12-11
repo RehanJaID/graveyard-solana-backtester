@@ -13,6 +13,7 @@ function member(candleDays: number[], volumes: number[]): CohortMember {
     dexId: "raydium",
     poolCreatedAt: new Date(created * 1000).toISOString(),
     priceUsd: 1,
+      quotePriceUsd: null,
     reserveUsd: 1000,
     volume24hUsd: 100,
     fdvUsd: null,

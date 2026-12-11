@@ -20,6 +20,7 @@ function member(
     dexId: "raydium",
     poolCreatedAt: new Date(CREATED * 1000).toISOString(),
     priceUsd: 1,
+      quotePriceUsd: null,
     reserveUsd: opts.reserve ?? 0,
     volume24hUsd: 0,
     fdvUsd: null,

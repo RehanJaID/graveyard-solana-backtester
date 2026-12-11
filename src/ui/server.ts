@@ -14,9 +14,17 @@ import { readFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { loadSnapshotDir, snapshotToMembers, type CohortSnapshot } from "../data/snapshot.js";
-import { runBacktest, DEFAULT_RULE, type RuleConfig } from "../engine/backtest.js";
+import {
+  loadSnapshotDir,
+  loadWalletExample,
+  snapshotToMembers,
+  type CohortSnapshot,
+  type WalletExample,
+} from "../data/snapshot.js";
+import { runBacktest, DEFAULT_RULE, type CostModel, type RuleConfig } from "../engine/backtest.js";
 import type { CohortMember } from "../engine/cohort.js";
+import { scoreWallet, validateSolanaAddress } from "../engine/walletLens.js";
+import { loadLiveWallet, type WalletLiveDeps } from "../data/walletLive.js";
 import { fetchNewPools } from "../data/geckoterminal.js";
 import { hasApiKey } from "../data/coingecko.js";
 import { PAGE_HTML } from "./page.js";
@@ -37,19 +45,24 @@ const ROOT = findRoot(HERE);
 export interface AppState {
   snapshots: CohortSnapshot[];
   membersByDate: Map<string, CohortMember[]>;
+  /** Union of every snapshot's members — the wallet lens scoring universe. */
+  allMembers: CohortMember[];
+  walletExample: WalletExample | null;
   validation: unknown;
 }
 
 export async function loadAppState(root: string = ROOT): Promise<AppState> {
   const snapshots = await loadSnapshotDir(path.join(root, "snapshots"));
   const membersByDate = new Map(snapshots.map((s) => [s.cohortDate, snapshotToMembers(s)]));
+  const allMembers = snapshots.flatMap((s) => membersByDate.get(s.cohortDate) ?? []);
+  const walletExample = await loadWalletExample(path.join(root, "snapshots"));
   let validation: unknown = null;
   try {
     validation = JSON.parse(await readFile(path.join(root, "validation", "results.json"), "utf8"));
   } catch {
     validation = null; // UI reports "validation file missing" rather than inventing numbers.
   }
-  return { snapshots, membersByDate, validation };
+  return { snapshots, membersByDate, allMembers, walletExample, validation };
 }
 
 function numParam(params: URLSearchParams, key: string, fallback: number, min: number, max: number): number {
@@ -89,11 +102,7 @@ export function parseRule(params: URLSearchParams): RuleConfig {
       volumeFloorUsd: nullableNumParam(params, "volumeFloorUsd", 0, 1_000_000),
     },
     positionUsd: numParam(params, "positionUsd", d.positionUsd, 1, 100_000),
-    costs: {
-      feePctPerSide: numParam(params, "feePctPerSide", d.costs.feePctPerSide, 0, 10),
-      depthMultiple: numParam(params, "depthMultiple", d.costs.depthMultiple, 0.1, 100),
-      maxImpactPct: numParam(params, "maxImpactPct", d.costs.maxImpactPct, 1, 99),
-    },
+    costs: parseCosts(params),
   };
 }
 
@@ -117,7 +126,21 @@ function biasDeltas(result: ReturnType<typeof runBacktest>) {
   };
 }
 
-export function createAppServer(state: AppState): Server {
+/** Parse the shared cost-model parameters (same ranges as the rule builder). Throws on invalid input. */
+export function parseCosts(params: URLSearchParams): CostModel {
+  const d = DEFAULT_RULE.costs;
+  return {
+    feePctPerSide: numParam(params, "feePctPerSide", d.feePctPerSide, 0, 10),
+    depthMultiple: numParam(params, "depthMultiple", d.depthMultiple, 0.1, 100),
+    maxImpactPct: numParam(params, "maxImpactPct", d.maxImpactPct, 1, 99),
+  };
+}
+
+export interface AppServerDeps {
+  walletLiveDeps?: WalletLiveDeps;
+}
+
+export function createAppServer(state: AppState, deps: AppServerDeps = {}): Server {
   return createServer(async (req: IncomingMessage, res: ServerResponse) => {
     try {
       const url = new URL(req.url ?? "/", "http://localhost");
@@ -139,6 +162,7 @@ export function createAppServer(state: AppState): Server {
           mode: "snapshot",
           analystKeyPresent: hasApiKey(),
           cohorts: state.snapshots.map((s) => s.cohortDate),
+          walletExampleAddress: state.walletExample?.address ?? null,
         });
       }
 
@@ -207,6 +231,83 @@ export function createAppServer(state: AppState): Server {
           assumptions: result.assumptions,
           trades: result.trades,
         });
+      }
+
+      if (url.pathname === "/api/wallet") {
+        // Wallet lens: read-only exitability scoring. Snapshot mode scores
+        // the committed example wallet with zero network calls; live mode
+        // reads public RPC holdings and falls back to the labeled example
+        // on any failure. No key, signature, or transaction is involved.
+        const checked = validateSolanaAddress(url.searchParams.get("address") ?? "");
+        if (!checked.ok) return sendJson(res, 400, { error: checked.error });
+        const mode = url.searchParams.get("mode") ?? "snapshot";
+        if (mode !== "snapshot" && mode !== "live") {
+          return sendJson(res, 400, { error: `mode must be "snapshot" or "live", got "${mode}"` });
+        }
+        let costs: CostModel;
+        try {
+          costs = parseCosts(url.searchParams);
+        } catch (e) {
+          return sendJson(res, 400, { error: e instanceof Error ? e.message : "invalid costs" });
+        }
+        const example = state.walletExample;
+        if (!example) {
+          return sendJson(res, 500, { error: "snapshots/wallet-example.json missing — wallet lens snapshot path unavailable" });
+        }
+        const scoreExample = () =>
+          scoreWallet(example.address, example.holdings, state.allMembers, costs, example.asOf);
+        const attribution = "Data by CoinGecko API";
+
+        if (mode === "snapshot") {
+          if (checked.address !== example.address) {
+            return sendJson(res, 200, {
+              mode: "snapshot",
+              requestedAddress: checked.address,
+              exampleAddress: example.address,
+              result: null,
+              notice:
+                "Snapshot mode scores only the committed example wallet (offline, no key). Switch to Live mode to score this address from public RPC data.",
+              attribution,
+            });
+          }
+          return sendJson(res, 200, {
+            mode: "snapshot",
+            requestedAddress: checked.address,
+            exampleAddress: example.address,
+            isExample: true,
+            exampleLabel: example.label,
+            result: scoreExample(),
+            attribution,
+          });
+        }
+
+        // Live mode.
+        try {
+          const live = await loadLiveWallet(checked.address, state.allMembers, deps.walletLiveDeps ?? {});
+          return sendJson(res, 200, {
+            mode: "live",
+            requestedAddress: checked.address,
+            isExample: checked.address === example.address,
+            rpcProvenance: live.rpcProvenance,
+            livePoolsResolved: live.livePoolsResolved,
+            notes: live.notes,
+            result: scoreWallet(checked.address, live.holdings, live.members, costs, live.rpcProvenance.fetchedAt),
+            attribution,
+          });
+        } catch (e) {
+          return sendJson(res, 200, {
+            mode: "snapshot-fallback",
+            requestedAddress: checked.address,
+            exampleAddress: example.address,
+            isExample: true,
+            exampleLabel: example.label,
+            liveError: e instanceof Error ? e.message : "unknown live lookup failure",
+            notice:
+              "Live lookup failed, so the committed snapshot example is shown instead. This is NOT the requested wallet — no live values were substituted.",
+            result: scoreExample(),
+            attribution,
+          });
+        }
       }
 
       if (url.pathname === "/api/live") {

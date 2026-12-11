@@ -21,6 +21,8 @@ export interface PoolSummary {
   /** ISO-8601 pool creation time, if the source provides it. */
   poolCreatedAt: string | null;
   priceUsd: number | null;
+  /** Quote-token USD price when the source provides it (live fetches). Null in snapshots. */
+  quotePriceUsd: number | null;
   reserveUsd: number | null;
   volume24hUsd: number | null;
   fdvUsd: number | null;

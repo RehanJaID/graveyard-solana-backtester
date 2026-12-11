@@ -48,6 +48,8 @@ Keyless = public GeckoTerminal fallback used when no key is present):
 | Holder concentration risk flag | `GET /onchain/networks/solana/tokens/{token}/top_holders` | Analyst | Not available keyless — flagged as missing, never faked |
 | Slippage calibration | Pool trades (recent) | Keyless + Analyst | Keyless trades endpoint |
 | Live mode: today's new pools | Megafilter / new pools | Analyst | GeckoTerminal `new_pools` |
+| Wallet lens: pool resolution + depth evidence | `GET /onchain/networks/solana/tokens/{token}/pools` + pool OHLCV | Analyst | GeckoTerminal keyless (same paths) |
+| Wallet lens: token holdings | Solana JSON-RPC `getTokenAccountsByOwner` (Token + Token-2022) | Public RPC, no key | Snapshot example wallet (offline) |
 
 Every number in the UI carries its endpoint and fetch timestamp. If a data source is
 unavailable, the UI says so — it never substitutes invented values.
@@ -58,13 +60,24 @@ unavailable, the UI says so — it never substitutes invented values.
   onchain data — every cohort member is a real Solana pool address, linked to Solscan.
 - **Live mode:** today's new Solana pools scored by the user's rule, with $100 / $1,000
   exit-cost estimates from current reserve depth.
-- **Wallet lens (planned):** paste a Solana wallet address; open positions are read via
-  Solana RPC (`getTokenAccountsByOwner`) and checked against the same exit-cost model.
-  Read-only — the app never asks for a signature or a private key.
+- **Wallet lens:** paste a Solana wallet address; its token holdings are read via Solana
+  RPC (`getTokenAccountsByOwner`, Token + Token-2022 programs) and every holding is scored
+  with the same validated exit-cost model as the backtest (fee + constant-product impact
+  from the depth proxy, same 50% ceiling). Score = percent of the position's marked value
+  the model says survives an exit; unexitable holdings score 0 with the reason named
+  (no pool, no trade evidence, impact above ceiling, quote-side without an offline price).
+  Constant-product impact is symmetric, so quote-side holdings (e.g. USDC) score through
+  the same formula marked at the pool's quote USD price. Snapshot mode scores a committed
+  example wallet (`snapshots/wallet-example.json`) offline with no key; live mode resolves
+  unknown mints keyless (top pool by reserve + 30 day candles, capped lookups) and falls
+  back to the labeled example on any network failure. Read-only public data — the app
+  never asks for a signature, a private key, or a wallet connection.
 
 ## Screenshots
 
-<!-- 2–4 screenshots/GIFs land here on 2026-12-13 (biased-vs-honest view, rule builder, decision log, live mode). -->
+Current captures live in `screenshots/` (01 PDCA gate + rule builder, 02 biased-vs-honest,
+03 equity curve, 04 decision log, 05 wallet lens). Final submission set is refreshed on
+2026-12-13.
 
 ## PDCA gate verdict (2026-12-10): GO — Trading framing
 
@@ -109,6 +122,12 @@ depth proxy ×2–×10 and a $1,000 position keeps the held-out delta at
   details or launchpad DEX, a curated major-symbol set, or CoinGecko-listed tokens
   with ≥10,000 holders.
 - Keyless mode has shallower history than Analyst mode; the snapshot date is always shown.
+- **Wallet lens limits:** scores inherit the depth-proxy approximation and mark positions
+  at the last trade-bearing candle (staleness in days is shown). Snapshots store base-token
+  candles only, so quote-side holdings are `quote-unpriced` offline and resolve in live
+  mode. Live pool resolution is capped at 8 unknown mints per wallet; beyond that, mints
+  score against snapshots only and the cap is reported. A score is a model estimate of
+  exit cost, not a quote and not financial advice.
 - Past cohort behavior does not predict future returns. This tool measures backtest bias
   and exit risk; it is not financial advice.
 

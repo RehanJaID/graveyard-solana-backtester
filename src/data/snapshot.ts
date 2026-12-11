@@ -51,6 +51,26 @@ export async function loadSnapshot(file: string): Promise<CohortSnapshot> {
   return JSON.parse(await readFile(file, "utf8")) as CohortSnapshot;
 }
 
+export interface WalletExample {
+  kind: string;
+  address: string;
+  label: string;
+  asOf: string;
+  provenance: { holdingsSource: string; poolEndpoint: string; ohlcvEndpointTemplate: string };
+  holdings: { mint: string; symbol: string | null; amountUi: number; note: string }[];
+}
+
+/** Load the committed wallet-lens example (no-key demo path). Null when absent — never faked. */
+export async function loadWalletExample(dir: string): Promise<WalletExample | null> {
+  try {
+    const parsed = JSON.parse(await readFile(path.join(dir, "wallet-example.json"), "utf8")) as WalletExample;
+    if (parsed.kind !== "graveyard-wallet-example" || !Array.isArray(parsed.holdings)) return null;
+    return parsed;
+  } catch {
+    return null;
+  }
+}
+
 export async function loadSnapshotDir(dir: string): Promise<CohortSnapshot[]> {
   const { readdir } = await import("node:fs/promises");
   const files = (await readdir(dir)).filter((f) => /^cohort-\d{4}-\d{2}-\d{2}\.json$/.test(f)).sort();
@@ -96,6 +116,7 @@ export function snapshotToMembers(snap: CohortSnapshot): CohortMember[] {
         dexId: p.dex,
         poolCreatedAt: p.created,
         priceUsd: candles.length ? candles[candles.length - 1].close : null,
+        quotePriceUsd: null, // snapshots store base-token candles only; quote-side pricing is a live-mode input
         reserveUsd: p.reserveUsd,
         volume24hUsd: p.volume24hUsd,
         fdvUsd: p.fdvUsd,

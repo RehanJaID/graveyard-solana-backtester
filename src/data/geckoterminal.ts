@@ -56,6 +56,7 @@ function parsePool(item: any, endpoint: string, fetchedAt: string): PoolSummary 
     dexId: String(rel.dex?.data?.id ?? ""),
     poolCreatedAt: a.pool_created_at ?? null,
     priceUsd: num(a.base_token_price_usd),
+    quotePriceUsd: num(a.quote_token_price_usd),
     reserveUsd: num(a.reserve_in_usd),
     volume24hUsd: num(a.volume_usd?.h24),
     fdvUsd: num(a.fdv_usd),
@@ -77,6 +78,26 @@ export async function fetchTrendingPools(page = 1): Promise<PoolSummary[]> {
   const body: any = await getJson(path);
   const fetchedAt = new Date().toISOString();
   return (body?.data ?? []).map((p: any) => parsePool(p, path, fetchedAt));
+}
+
+/**
+ * Top pool for a token by current reserve (keyless). Used by the wallet
+ * lens live path for mints outside the committed snapshots. Returns
+ * null when the token has no listed pool — never a substitute.
+ */
+export async function fetchTokenTopPool(tokenAddress: string): Promise<PoolSummary | null> {
+  const path = `/networks/solana/tokens/${tokenAddress}/pools?page=1`;
+  const body: any = await getJson(path);
+  const fetchedAt = new Date().toISOString();
+  const pools: PoolSummary[] = (body?.data ?? []).map((p: any) => parsePool(p, path, fetchedAt));
+  // The token may sit on either side of the pool; the wallet lens scores
+  // both (constant-product impact is symmetric — see walletLens.ts).
+  const usable = pools.filter(
+    (p) => p.address && (p.baseTokenAddress === tokenAddress || p.quoteTokenAddress === tokenAddress),
+  );
+  if (!usable.length) return null;
+  usable.sort((a, b) => (b.reserveUsd ?? -1) - (a.reserveUsd ?? -1) || a.address.localeCompare(b.address));
+  return usable[0];
 }
 
 export async function fetchPoolOhlcv(

@@ -106,6 +106,21 @@ export const PAGE_HTML = `<!doctype html>
     <div id="liveBody" style="margin-top:10px" class="muted">Not fetched yet.</div>
   </section>
 
+  <section class="card" id="walletCard">
+    <h2>Wallet lens — can this wallet actually exit?</h2>
+    <p class="small muted">Paste a Solana wallet address. Every token it holds is scored with the same
+    validated exit-cost model as the backtest above (fee + constant-product impact from the depth proxy;
+    fee/depth/ceiling follow the rule builder). <strong>Score = % of the position's marked value the model
+    says survives an exit</strong>; unexitable holdings score 0. Read-only public data — no signature,
+    no transaction, no wallet connection. Data by CoinGecko API.</p>
+    <form class="rule" id="walletForm">
+      <label class="f" style="grid-column:span 2">Wallet address (base58)<input id="walletAddress" type="text" spellcheck="false" placeholder="loading example…"></label>
+      <label class="f">Mode<select id="walletMode"><option value="snapshot">Snapshot example (offline, no key)</option><option value="live">Live (public RPC + keyless pools)</option></select></label>
+      <label class="f">&nbsp;<button type="submit" id="walletBtn">Score wallet</button></label>
+    </form>
+    <div id="walletBody" style="margin-top:10px" class="muted">Scoring the committed example wallet…</div>
+  </section>
+
   <section class="card">
     <h2>Limitations (read before believing any number)</h2>
     <ul class="small">
@@ -113,6 +128,7 @@ export const PAGE_HTML = `<!doctype html>
       <li>Historical reserve depth is not published; exit impact uses a trailing-volume depth proxy. Validation bounds the headline numbers across multiples 2 / 5 / 10 and positions $100 / $1,000.</li>
       <li>Zero-volume OHLCV rows (<code>include_empty_intervals</code>) are treated as non-evidence: they can never manufacture an entry or an exit.</li>
       <li>Token-info filters (mint authority) reflect fetch-time state; enabling them carries a disclosed lookahead. The default rule does not use them.</li>
+      <li>Wallet lens reads public holdings and public pool data only — it never asks for a signature or a private key. Scores inherit the depth-proxy approximation above; a mint with no snapshot pool scores "no-pool" in snapshot mode, quote-side holdings without an offline price score "quote-unpriced", and live-mode failures fall back to the labeled example instead of inventing values.</li>
       <li>Past cohort behavior does not predict future returns. This tool measures backtest bias and exit risk; it is not financial advice.</li>
     </ul>
   </section>
@@ -122,7 +138,7 @@ const $=id=>document.getElementById(id);
 const fmt=(x,dp=1)=>x===null||x===undefined?"n/a":Number(x).toFixed(dp);
 const pct=x=>x===null||x===undefined?"n/a":(x*100).toFixed(1)+"%";
 const cls=x=>x===null||x===undefined?"":(x>0?"pos":(x<0?"neg":""));
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const esc=s=>String(s??"").replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
 let lastResult=null, logShown=100;
 
 async function loadCohorts(){
@@ -232,13 +248,58 @@ $("liveBtn").onclick=async()=>{
     d.pools.map(p=>"<tr><td><a target='_blank' rel='noopener' href='https://solscan.io/account/"+esc(p.address)+"'>"+esc(p.name)+"</a></td><td>"+esc(p.dexId)+"</td><td>"+esc((p.poolCreatedAt??"").slice(0,10))+"</td><td>"+fmt(p.reserveUsd,0)+"</td><td>"+fmt(p.volume24hUsd,0)+"</td><td>"+(p.trades24h??"n/a")+"</td><td>"+fmt(p.exitImpact100Pct,2)+"</td><td>"+fmt(p.exitImpact1000Pct,2)+"</td></tr>").join("")+"</tbody></table></div>";
   }catch(e){ $("liveBody").innerHTML='<span class="neg">'+esc(e.message)+"</span><p class='small muted'>Snapshot mode above remains fully available.</p>"; }
 };
+const REASON_LABEL={"ok":"exitable","no-pool":"no pool in data","no-trade-candles":"no trade evidence","impact-too-high":"impact > ceiling","quote-unpriced":"quote-side, no offline price (use Live)","zero-balance":"zero balance","invalid-mint":"invalid mint"};
+async function scoreWallet(ev){
+  if(ev) ev.preventDefault();
+  const addr=$("walletAddress").value.trim(), mode=$("walletMode").value;
+  $("walletBtn").disabled=true; $("walletBody").textContent="Scoring…";
+  try{
+    const p=new URLSearchParams({address:addr,mode,feePctPerSide:$("feePctPerSide").value,depthMultiple:$("depthMultiple").value,maxImpactPct:$("maxImpactPct").value});
+    const r=await fetch("/api/wallet?"+p.toString()); const d=await r.json();
+    if(!r.ok) throw new Error(d.error||"wallet scoring failed");
+    renderWallet(d);
+  }catch(e){ $("walletBody").innerHTML='<span class="neg">'+esc(e.message)+"</span>"; }
+  $("walletBtn").disabled=false;
+}
+function renderWallet(d){
+  let head="";
+  if(d.mode==="snapshot-fallback") head+='<div class="callout"><strong>Live lookup failed:</strong> '+esc(d.liveError)+"<br>"+esc(d.notice)+"</div>";
+  else if(d.notice) head+='<div class="callout">'+esc(d.notice)+'</div>';
+  if(!d.result){ $("walletBody").innerHTML=head+'<p class="small muted">Example wallet: <code>'+esc(d.exampleAddress)+'</code> — paste it above, or switch to Live mode.</p>'; return; }
+  const r=d.result, s=r.summary;
+  const modeLabel=d.mode==="live"?"Live · RPC fetched "+esc(d.rpcProvenance?.fetchedAt??"")+" · "+(d.livePoolsResolved??0)+" pool(s) resolved keyless":(d.mode==="snapshot-fallback"?"Snapshot fallback (example)":"Snapshot example · as of "+esc(r.asOf));
+  const rows=r.holdings.map(h=>{
+    const badge=h.exitable?'<span class="badge go">exitable</span>':'<span class="badge bad">unexitable</span>';
+    const pool=h.poolAddress?'<a target="_blank" rel="noopener" href="https://solscan.io/account/'+esc(h.poolAddress)+'" title="'+esc(h.provenance?.ohlcvEndpoint??"")+" · fetched "+esc(h.provenance?.fetchedAt??"")+'">'+esc(h.poolName)+"</a>":"—";
+    return "<tr><td><strong>"+esc(h.symbol??"?")+"</strong><br><span class='small muted'>"+esc(h.mint.slice(0,6))+"…"+esc(h.mint.slice(-4))+"</span></td><td>"+fmt(h.amountUi,h.amountUi>=1000?0:4)+"</td><td>"+pool+"<br><span class='small muted'>"+esc(h.segment??"")+"</span></td><td>"+fmt(h.positionUsd,2)+"</td><td>"+fmt(h.depthProxyUsd,0)+"</td><td>"+fmt(h.impactPct,2)+"</td><td>"+fmt(h.exitCostPct,2)+"</td><td>"+fmt(h.impact100Pct,2)+" / "+fmt(h.impact1000Pct,2)+"</td><td><strong>"+(h.score===null?"—":fmt(h.score,1))+"</strong></td><td>"+badge+"<br><span class='small muted'>"+esc(REASON_LABEL[h.reason]??h.reason)+(h.staleDays!==null&&h.staleDays>7?" · last trade "+h.staleDays+"d before as-of":"")+"</span></td></tr>";
+  }).join("");
+  $("walletBody").innerHTML=head+
+    '<p class="small muted">'+modeLabel+' · wallet <code>'+esc(r.address)+'</code>'+(d.isExample?' · <span class="badge">example wallet</span>':"")+" · "+esc(d.attribution)+"</p>"+
+    '<div class="grid3">'+
+    '<div class="card"><div class="label">Weighted exitability score</div><div class="kpi">'+(s.weightedScore===null?"n/a":fmt(s.weightedScore,1))+'</div><div class="small muted">% of marked value recoverable on exit (position-weighted)</div></div>'+
+    '<div class="card"><div class="label">Recoverable / marked</div><div class="kpi">$'+fmt(s.recoverableUsd,0)+' / $'+fmt(s.totalPositionUsd,0)+'</div><div class="small muted">model proceeds if every priced position exited now</div></div>'+
+    '<div class="card"><div class="label">Unexitable holdings</div><div class="kpi warn">'+s.unexitable+" of "+s.holdings+'</div><div class="small muted">'+(s.unexitableShare===null?"none priced":pct(s.unexitableShare)+" of priced holdings cannot exit under the model")+"</div></div></div>"+
+    '<div class="scroll"><table><thead><tr><th>Token</th><th>Amount</th><th>Scoring pool</th><th>Position $</th><th>Depth proxy $</th><th>Impact %</th><th>Exit cost %</th><th>Impact $100/$1k %</th><th>Score</th><th>Status</th></tr></thead><tbody>'+rows+"</tbody></table></div>"+
+    ((d.notes&&d.notes.length)?"<h3>Lookup notes</h3><ul class='small'>"+d.notes.map(n=>"<li>"+esc(n)+"</li>").join("")+"</ul>":"")+
+    "<h3>Assumptions</h3><ul class='small'>"+r.assumptions.map(a=>"<li>"+esc(a)+"</li>").join("")+"</ul>"+
+    (d.exampleLabel?'<p class="small muted">'+esc(d.exampleLabel)+"</p>":"");
+}
+$("walletForm").addEventListener("submit",scoreWallet);
 const presets={validation:{holdDays:14,positionUsd:100,stopLossPct:"",depthMultiple:5},default30:{holdDays:30,positionUsd:100,stopLossPct:"",depthMultiple:5},stress:{holdDays:14,positionUsd:1000,stopLossPct:"",depthMultiple:5},stoploss:{holdDays:30,positionUsd:100,stopLossPct:50,depthMultiple:5}};
 document.querySelectorAll("[data-preset]").forEach(b=>b.onclick=()=>{const p=presets[b.dataset.preset]; for(const [k,v] of Object.entries(p)) $(k).value=v; runBacktest();});
 $("ruleForm").addEventListener("submit",runBacktest);
 $("reasonFilter").addEventListener("change",()=>{logShown=100;renderLog();});
 $("logSearch").addEventListener("input",()=>{logShown=100;renderLog();});
 $("onlyEntered").addEventListener("change",()=>{logShown=100;renderLog();});
-(async()=>{ await loadCohorts(); await loadGate(); await runBacktest(); })();
+(async()=>{
+  await loadCohorts(); await loadGate(); await runBacktest();
+  try{
+    const h=await (await fetch("/api/health")).json();
+    if(h.walletExampleAddress) $("walletAddress").value=h.walletExampleAddress;
+  }catch(e){ /* wallet input stays empty; scoring reports the error honestly */ }
+  await scoreWallet();
+  if(location.hash){ const el=document.querySelector(location.hash); if(el) el.scrollIntoView(); }
+})();
 </script>
 </body>
 </html>

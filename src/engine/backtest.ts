@@ -141,14 +141,16 @@ export interface BacktestResult {
 
 const DAY = 86_400;
 const r6 = (x: number): number => Math.round(x * 1e6) / 1e6;
+/** Shared 6-decimal rounding so every engine surface rounds identically. */
+export const round6 = r6;
 
 /** Trade-bearing candles only: zero-volume rows (include_empty_intervals) are not exit evidence. */
-function traded(candles: Candle[]): Candle[] {
+export function traded(candles: Candle[]): Candle[] {
   return candles.filter((c) => c.volumeUsd > 0 && c.close > 0);
 }
 
 /** Depth proxy at candle index i: trailing 3 traded-candle average volume × multiple. */
-function depthProxy(candles: Candle[], i: number, multiple: number): number {
+export function depthProxy(candles: Candle[], i: number, multiple: number): number {
   const from = Math.max(0, i - 2);
   const window = candles.slice(from, i + 1);
   if (!window.length) return 0;
@@ -157,14 +159,14 @@ function depthProxy(candles: Candle[], i: number, multiple: number): number {
 }
 
 /** Constant-product buy multiplier: spending V quote into quote reserve Rq pays P*(1+V/Rq). */
-function buyMultiplier(tradeUsd: number, depthUsd: number): number | null {
+export function buyMultiplier(tradeUsd: number, depthUsd: number): number | null {
   const rq = depthUsd / 2;
   if (rq <= 0) return null;
   return 1 + tradeUsd / rq;
 }
 
 /** Constant-product sell multiplier: selling value V into quote reserve Rq receives P*Rq/(Rq+V). */
-function sellMultiplier(tradeUsd: number, depthUsd: number): number | null {
+export function sellMultiplier(tradeUsd: number, depthUsd: number): number | null {
   const rq = depthUsd / 2;
   if (rq <= 0) return null;
   return rq / (rq + tradeUsd);

@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import type { AddressInfo } from "node:net";
+import { existsSync } from "node:fs";
 import { parseRule, createAppServer, loadAppState, findRoot } from "../src/ui/server.js";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -26,7 +27,10 @@ test("parseRule rejects out-of-range and non-numeric values", () => {
 test("findRoot resolves the project root from both src/ and dist/ layouts", () => {
   const here = path.dirname(fileURLToPath(import.meta.url)); // test/
   const root = findRoot(here);
-  assert.ok(root.endsWith("graveyard"));
+  // Root is identified by its markers, not its directory name — a judge
+  // cloning the repo gets "graveyard-solana-backtester", not "graveyard".
+  assert.ok(existsSync(path.join(root, "snapshots")), "root must hold snapshots/");
+  assert.ok(existsSync(path.join(root, "package.json")), "root must hold package.json");
   // Simulated compiled layout: dist/src/ui must resolve to the same root.
   assert.equal(findRoot(path.join(root, "dist", "src", "ui")), root);
   assert.equal(findRoot(path.join(root, "src", "ui")), root);
@@ -36,6 +40,19 @@ test("dashboard page carries the required views and attribution", () => {
   for (const needle of ["Rule builder", "Biased vs honest", "Equity curve", "Decision log", "Data by CoinGecko API", "PDCA Check gate"]) {
     assert.ok(PAGE_HTML.includes(needle), `page missing: ${needle}`);
   }
+});
+
+test("page esc decodes API-escaped entities once before re-escaping (no &amp; shown)", () => {
+  // CoinGecko returns some pool names HTML-escaped (e.g. "kar&amp; Kış");
+  // the snapshot stores them verbatim, so esc must decode then re-escape.
+  const escLine = PAGE_HTML.split("\n").find((l) => l.startsWith("const esc="));
+  assert.ok(escLine, "esc definition not found");
+  assert.ok(escLine.indexOf("&amp;") < escLine.indexOf('replace(/&/g'), "decode must run before escape");
+  const esc = eval("(" + escLine.replace("const esc=", "").replace(/;\s*$/, "") + ")") as (s: unknown) => string;
+  assert.equal(esc("kar&amp; Kış / SOL"), "kar&amp; Kış / SOL");
+  assert.equal(esc('<script>alert(1)</script>'), "&lt;script&gt;alert(1)&lt;/script&gt;");
+  assert.equal(esc("a & b"), "a &amp; b");
+  assert.equal(esc(null), "");
 });
 
 test("API serves cohorts, validation gate numbers, and a backtest over snapshots", async () => {
