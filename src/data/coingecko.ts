@@ -58,6 +58,15 @@ function parsePool(item: any, endpoint: string, fetchedAt: string): PoolSummary 
   };
 }
 
+/** Live mode with an Analyst key: today's newest Solana pools via megafilter. */
+export async function fetchNewPoolsPro(page = 1): Promise<PoolSummary[]> {
+  const q = `networks=solana&sort=pool_created_at_desc&page=${page}`;
+  const path = `/onchain/pools/megafilter?${q}`;
+  const body = await getJson(path);
+  const fetchedAt = new Date().toISOString();
+  return (body?.data ?? []).map((p: any) => parsePool(p, path, fetchedAt));
+}
+
 export interface CohortWindow {
   /** Pools created on this UTC date, e.g. "2026-11-07". */
   dateUtc: string;

@@ -19,7 +19,8 @@
   "test": "tsx --test test/*.test.ts",
   "cohorts": "node spike/build-cohorts.mjs",
   "snapshots": "node spike/build-snapshots.mjs",
-  "validate": "tsx src/validate.ts"
+  "validate": "tsx src/validate.ts",
+  "export-static": "tsx src/exportStatic.ts"
  },
  "type": "module",
  "version": "0.1.0"

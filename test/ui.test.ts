@@ -91,3 +91,66 @@ test("API serves cohorts, validation gate numbers, and a backtest over snapshots
     server.close();
   }
 });
+
+test("live mode: Analyst path with key, keyless without, labeled fallback on Analyst failure", async () => {
+  const state = await loadAppState();
+  const pool = (name: string) => ({
+    address: "Pool1111111111111111111111111111111111111",
+    name,
+    baseTokenAddress: "",
+    quoteTokenAddress: "",
+    dexId: "test-dex",
+    poolCreatedAt: "2026-12-12T00:00:00Z",
+    priceUsd: null,
+    quotePriceUsd: null,
+    reserveUsd: 10_000,
+    volume24hUsd: null,
+    fdvUsd: null,
+    marketCapUsd: null,
+    trades24h: null,
+    provenance: { endpoint: "/test", fetchedAt: "2026-12-12T00:00:00Z", source: "live" as const },
+  });
+  const run = async (liveDeps: NonNullable<Parameters<typeof createAppServer>[1]>["liveDeps"]) => {
+    const server = createAppServer(state, { liveDeps });
+    await new Promise<void>((resolve) => server.listen(0, resolve));
+    try {
+      const port = (server.address() as AddressInfo).port;
+      return (await (await fetch(`http://127.0.0.1:${port}/api/live`)).json()) as {
+        source: string;
+        analystKeyPresent: boolean;
+        analystError: string | null;
+        pools: { name: string }[];
+      };
+    } finally {
+      server.close();
+    }
+  };
+
+  const withKey = await run({
+    analystKeyPresent: () => true,
+    fetchAnalyst: async () => [pool("ANALYST / SOL")],
+    fetchKeyless: async () => [pool("KEYLESS / SOL")],
+  });
+  assert.equal(withKey.source, "coingecko-analyst");
+  assert.equal(withKey.analystKeyPresent, true);
+  assert.equal(withKey.pools[0].name, "ANALYST / SOL");
+
+  const noKey = await run({
+    analystKeyPresent: () => false,
+    fetchAnalyst: async () => [pool("ANALYST / SOL")],
+    fetchKeyless: async () => [pool("KEYLESS / SOL")],
+  });
+  assert.equal(noKey.source, "geckoterminal-keyless");
+  assert.equal(noKey.pools[0].name, "KEYLESS / SOL");
+
+  const fallback = await run({
+    analystKeyPresent: () => true,
+    fetchAnalyst: async () => {
+      throw new Error("GET /onchain/pools/megafilter -> HTTP 401");
+    },
+    fetchKeyless: async () => [pool("KEYLESS / SOL")],
+  });
+  assert.equal(fallback.source, "geckoterminal-keyless-fallback");
+  assert.match(fallback.analystError ?? "", /HTTP 401/);
+  assert.equal(fallback.pools[0].name, "KEYLESS / SOL");
+});

@@ -3,8 +3,9 @@
  *
  * Serves the dashboard page plus a small JSON API over the committed
  * snapshots, so the full biased-vs-honest story runs offline with no API
- * key. Live mode is an explicit, on-demand keyless fetch — it never runs
- * at startup and never substitutes invented values on failure.
+ * key. Live mode is an explicit, on-demand fetch (Analyst megafilter when
+ * a key is in the server environment, keyless GeckoTerminal otherwise) —
+ * it never runs at startup and never substitutes invented values.
  *
  * The CoinGecko Analyst key, when present, stays server-side: the API
  * exposes only a boolean "key present", never the key itself.
@@ -26,7 +27,8 @@ import type { CohortMember } from "../engine/cohort.js";
 import { scoreWallet, validateSolanaAddress } from "../engine/walletLens.js";
 import { loadLiveWallet, type WalletLiveDeps } from "../data/walletLive.js";
 import { fetchNewPools } from "../data/geckoterminal.js";
-import { hasApiKey } from "../data/coingecko.js";
+import { fetchNewPoolsPro, hasApiKey } from "../data/coingecko.js";
+import type { PoolSummary } from "../data/types.js";
 import { PAGE_HTML } from "./page.js";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -138,6 +140,12 @@ export function parseCosts(params: URLSearchParams): CostModel {
 
 export interface AppServerDeps {
   walletLiveDeps?: WalletLiveDeps;
+  /** Injectable live-mode fetchers (tests); defaults hit the real APIs. */
+  liveDeps?: {
+    analystKeyPresent?: () => boolean;
+    fetchAnalyst?: (page: number) => Promise<PoolSummary[]>;
+    fetchKeyless?: (page: number) => Promise<PoolSummary[]>;
+  };
 }
 
 export function createAppServer(state: AppState, deps: AppServerDeps = {}): Server {
@@ -311,9 +319,28 @@ export function createAppServer(state: AppState, deps: AppServerDeps = {}): Serv
       }
 
       if (url.pathname === "/api/live") {
-        // Explicit user-triggered keyless fetch. Failure is reported, never faked.
+        // Explicit user-triggered fetch. With an Analyst key in the server
+        // environment the megafilter path is used; without one, keyless
+        // GeckoTerminal. If the Analyst call fails, the keyless result is
+        // served and labeled as a fallback — never silently substituted.
         try {
-          const pools = await fetchNewPools(1);
+          const keyPresent = (deps.liveDeps?.analystKeyPresent ?? hasApiKey)();
+          let pools: PoolSummary[];
+          let source: string;
+          let analystError: string | null = null;
+          if (keyPresent) {
+            try {
+              pools = await (deps.liveDeps?.fetchAnalyst ?? fetchNewPoolsPro)(1);
+              source = "coingecko-analyst";
+            } catch (e) {
+              analystError = e instanceof Error ? e.message : "unknown Analyst fetch failure";
+              pools = await (deps.liveDeps?.fetchKeyless ?? fetchNewPools)(1);
+              source = "geckoterminal-keyless-fallback";
+            }
+          } else {
+            pools = await (deps.liveDeps?.fetchKeyless ?? fetchNewPools)(1);
+            source = "geckoterminal-keyless";
+          }
           const withCosts = pools.map((p) => {
             const impact = (usd: number) => {
               if (p.reserveUsd === null || p.reserveUsd <= 0) return null;
@@ -333,7 +360,13 @@ export function createAppServer(state: AppState, deps: AppServerDeps = {}): Serv
               provenance: p.provenance,
             };
           });
-          return sendJson(res, 200, { fetchedAt: new Date().toISOString(), pools: withCosts });
+          return sendJson(res, 200, {
+            fetchedAt: new Date().toISOString(),
+            source,
+            analystKeyPresent: keyPresent,
+            analystError,
+            pools: withCosts,
+          });
         } catch (e) {
           return sendJson(res, 502, {
             error: `live fetch failed: ${e instanceof Error ? e.message : "unknown error"}`,

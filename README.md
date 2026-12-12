@@ -33,7 +33,13 @@ the demo is reproducible offline.
 
 **With a CoinGecko Analyst key** (live mode): copy `.env.example` to `.env`, set
 `COINGECKO_API_KEY`, and restart. The key is read server-side only — it is never sent to
-the browser, never logged, and never committed.
+the browser, never logged, and never committed. Live pools then come from the Analyst
+megafilter; if that call fails, the keyless result is served and labeled as a fallback.
+
+**Static preview** (GitHub Pages): `docs/` holds a precomputed snapshot preview
+(gate verdict, default-rule backtests, held-out presets, wallet-lens example) generated
+by `npm run export-static`. Custom rules, live pools, and live wallet scoring need the
+local server above; the preview says so instead of substituting values.
 
 ## How CoinGecko API is used
 
