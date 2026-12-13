@@ -8,6 +8,9 @@
 Built for the CoinGecko × Superteam **Long Tail** hackathon (Trading & Financial Markets
 track), 1–15 December 2026. Project built from scratch during the hackathon.
 
+**Live preview:** https://rehanjaid.github.io/graveyard-solana-backtester/
+(precomputed snapshot preview; full app runs locally per Setup below, no key needed).
+
 ## Setup
 
 Requirements: Node.js 20+.
@@ -149,15 +152,33 @@ depth proxy ×2–×10 and a $1,000 position keeps the held-out delta at
 ## Repository layout
 
 ```
-src/data/     CoinGecko Analyst + keyless GeckoTerminal clients (provenance on every value)
-src/engine/   Cohort assembly, survival stats, backtest engine
-src/ui/       Dashboard (gate verdict, rule builder, biased-vs-honest, equity curve, decision log, live mode)
-docs/         PDCA gate decision record (2026-12-10)
+src/data/     CoinGecko Analyst + keyless GeckoTerminal clients, Solana RPC (provenance on every value)
+src/engine/   Cohort assembly, survival stats, backtest engine, wallet-lens exitability scoring
+src/ui/       Dashboard (gate verdict, rule builder, biased-vs-honest, equity curve, decision log, live mode, wallet lens)
+docs/         PDCA gate decision record (2026-12-10) + static GitHub Pages preview (index.html, api/)
 validation/   Held-out validation report + machine-readable results
 spike/        Keyless feasibility spike + SPIKE-REPORT.md (pivot-gate evidence)
 snapshots/    Committed data snapshots for the no-key demo path
 test/         Unit tests (incl. edge cases: empty cohort, stillborn pool, unexitable position)
 ```
+
+## Long Tail requirements — evidence map
+
+| Requirement | Evidence in this repo |
+|---|---|
+| Live app / working end-to-end demo | https://rehanjaid.github.io/graveyard-solana-backtester/ (static preview) + full local app from Setup, no key needed (committed snapshots) |
+| Public GitHub repository | This repository (MIT) |
+| Demo video ≤ 3 minutes, publicly accessible | Linked in the submission; recording script in `docs/DEMO-SCRIPT.md` |
+| README setup + `.env.example` with no real key | Setup section above; `.env.example` value is empty; secret scan clean over tree and full git history (verified 2026-12-13) |
+| "How CoinGecko API is used" | Endpoint table above (megafilter, OHLCV, token info, top holders, trades, token pools) |
+| "How Solana is used" | Section above: real Solana pools linked to Solscan, live mode, wallet lens via public Solana RPC (`getTokenAccountsByOwner`), read-only — no signing, no transactions |
+| 2–4 screenshots / GIF | 5 screenshots embedded above (`screenshots/01–05.png`, present in this repository) |
+| CoinGecko attribution | "Data by CoinGecko API" in the UI and in this README |
+| CoinGecko data is core | Historical cohorts including dead pools exist only through CoinGecko onchain data; without the API the product does not exist |
+| Meaningful Solana use | Real Solana pool cohorts, onchain exitability model, RPC wallet lens |
+| Built during the hackathon | Repository created 2026-12-07; all code written 7–15 December 2026; public commit history |
+| Honest numbers, visible risk (Trading lens) | Held-out validation (`validation/VALIDATION.md`), fee/slippage assumptions next to every result, unexitable positions named per pool with reasons, limitations disclosed above |
+| Tests | 42/42 unit tests (`npm test`), including edge cases: empty cohort, pool with no exit candle, position above pool depth, invalid wallet address, empty wallet, token without a pool; deterministic byte-identical validation output |
 
 ## License
 
